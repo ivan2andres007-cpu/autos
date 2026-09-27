@@ -1,0 +1,489 @@
+/* ==========================================================================
+   SOLAR IMPORT - DESIGN SYSTEM & STYLESHEET
+   Inspirado en Apple Design, Emil Kowalski Design Engineering & Impeccable UI
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Paleta cromática ejecutiva y automotriz */
+  --bg-deep: #070b14;
+  --bg-surface: #0d1527;
+  --bg-card: #111c35;
+  --bg-card-hover: #162444;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-bright: rgba(255, 255, 255, 0.16);
+  --border-highlight: rgba(59, 130, 246, 0.4);
+  
+  --primary-navy: #1e3a8a;
+  --primary-blue: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent-cyan: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  
+  --whatsapp-green: #22c55e;
+  --whatsapp-hover: #16a34a;
+  --whatsapp-glow: rgba(34, 197, 94, 0.35);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  
+  /* Curvas y duraciones (Emil Kowalski Framework) */
+  --ease-out-spring: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  
+  --duration-snappy: 160ms;
+  --duration-normal: 240ms;
+  --duration-modal: 280ms;
+
+  /* Elevaciones de profundidad y sombras */
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 1px 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-card-hover: 0 20px 40px -12px rgba(37, 99, 235, 0.25), 0 1px 1px 0 rgba(255, 255, 255, 0.15) inset;
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-modal: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   RESET & FUNDAMENTALES
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.6;
+  background: radial-gradient(circle at 50% 0%, #152238 0%, #070b14 65%);
+  min-height: 100vh;
+}
+
+/* Tipografía de display con optical sizing & tracking ajustado (Apple Design) */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* --------------------------------------------------------------------------
+   GLASSMORPHISM & MATERIALES TRASLÚCIDOS (Apple Design Spec)
+   -------------------------------------------------------------------------- */
+.glass-nav {
+  background: rgba(13, 21, 39, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--duration-normal) var(--ease-out-spring), border-color var(--duration-normal) var(--ease-out-spring), box-shadow var(--duration-normal) var(--ease-out-spring);
+}
+
+.glass-nav.scrolled {
+  background: rgba(7, 11, 20, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.glass-panel {
+  background: rgba(17, 28, 53, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-bright);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--duration-snappy) var(--ease-out-spring),
+              box-shadow var(--duration-snappy) var(--ease-out-spring),
+              border-color var(--duration-snappy) ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   MICROINTERACCIONES Y REGLAS DE BOTONES (Emil Kowalski Principles)
+   -------------------------------------------------------------------------- */
+/* Botones reaccionan al pointer down / active con scale(0.97) */
+button, .btn-action, .chip-filter, .card-link {
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform var(--duration-snappy) var(--ease-out-spring),
+              background-color var(--duration-snappy) ease,
+              border-color var(--duration-snappy) ease,
+              box-shadow var(--duration-snappy) ease,
+              opacity var(--duration-snappy) ease;
+}
+
+button:active, .btn-action:active, .chip-filter:active {
+  transform: scale(0.97) !important;
+}
+
+/* Botón primario de acción con resplandor sutil */
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+/* Botón WhatsApp */
+.btn-whatsapp {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 16px var(--whatsapp-glow);
+}
+
+.btn-whatsapp:hover {
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  box-shadow: 0 6px 24px rgba(34, 197, 94, 0.5);
+}
+
+/* Botón de vidrio secundario */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   FLOATING WHATSAPP BUTTON (Apple-Style Widget)
+   -------------------------------------------------------------------------- */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #111c35;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  padding: 10px 18px 10px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 20px var(--whatsapp-glow);
+  transition: transform var(--duration-snappy) var(--ease-out-spring),
+              box-shadow var(--duration-snappy) var(--ease-out-spring);
+  backdrop-filter: blur(12px);
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.7), 0 0 28px rgba(34, 197, 94, 0.6);
+}
+
+.floating-whatsapp:active {
+  transform: scale(0.96) !important;
+}
+
+.whatsapp-pulse-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--whatsapp-green);
+  border-radius: 50%;
+  position: relative;
+}
+
+.whatsapp-pulse-dot::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  background-color: rgba(34, 197, 94, 0.4);
+  animation: pulse-ring 2s infinite var(--ease-out-spring);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   FILTROS Y CHIPS (Interactive Pill UI)
+   -------------------------------------------------------------------------- */
+.chip-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--duration-snappy) var(--ease-out-spring);
+  white-space: nowrap;
+}
+
+.chip-filter:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.chip-filter.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   MODAL DIALOG (No scale(0) - Starts at scale(0.95) with opacity)
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-modal) var(--ease-out-spring),
+              visibility var(--duration-modal) var(--ease-out-spring);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-modal);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform var(--duration-modal) var(--ease-out-spring),
+              opacity var(--duration-modal) var(--ease-out-spring);
+  transform-origin: center;
+}
+
+.modal-overlay.active .modal-container {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   SONNER STYLE TOAST SYSTEM (Emil Kowalski Philosophy)
+   -------------------------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 300px;
+  max-width: 420px;
+  background: rgba(17, 28, 53, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 4px solid var(--primary-blue);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(16px) scale(0.96);
+  opacity: 0;
+  transition: transform var(--duration-snappy) var(--ease-out-spring),
+              opacity var(--duration-snappy) ease-out;
+}
+
+.toast.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.toast.toast-success {
+  border-left-color: var(--whatsapp-green);
+}
+
+.toast.toast-info {
+  border-left-color: var(--accent-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   BADGES DE ESTADO DE VEHÍCULOS
+   -------------------------------------------------------------------------- */
+.badge-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-stock {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-transit {
+  background: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.status-order {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   COTIZADOR DE IMPORTACIÓN - RANGE SLIDERS Y WIDGETS
+   -------------------------------------------------------------------------- */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type=range]::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+  background: #2563eb;
+}
+
+/* --------------------------------------------------------------------------
+   STAGGER ANIMATION PARA VEHÍCULOS AL FILTRAR
+   -------------------------------------------------------------------------- */
+.vehicle-card-enter {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  animation: cardFadeIn 280ms var(--ease-out-spring) forwards;
+}
+
+@keyframes cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Stagger delay para los primeros 8 items */
+.vehicle-card-enter:nth-child(1) { animation-delay: 20ms; }
+.vehicle-card-enter:nth-child(2) { animation-delay: 60ms; }
+.vehicle-card-enter:nth-child(3) { animation-delay: 100ms; }
+.vehicle-card-enter:nth-child(4) { animation-delay: 140ms; }
+.vehicle-card-enter:nth-child(5) { animation-delay: 180ms; }
+.vehicle-card-enter:nth-child(6) { animation-delay: 220ms; }
+.vehicle-card-enter:nth-child(7) { animation-delay: 260ms; }
+.vehicle-card-enter:nth-child(8) { animation-delay: 300ms; }
+
+/* --------------------------------------------------------------------------
+   CUSTOM SCROLLBAR ELEGANTE
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION (A11Y - Apple & Emil Guidelines)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .modal-overlay.active .modal-container {
+    transform: none !important;
+  }
+}
