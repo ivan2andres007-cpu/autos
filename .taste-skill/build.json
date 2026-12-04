@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "importación de vehículos,vehículos importados,autos,camionetas",
+ "primary": "Cotizar importación",
+ "rounds": 3,
+ "start": "2026-12-04T15:14:19.824Z",
+ "by": "gate.mjs --start"
+}

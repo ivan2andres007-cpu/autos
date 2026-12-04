@@ -1,0 +1,148 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 5900,
+   "screens": 6.56,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "inicio",
+     "cls": "relative min-h-[92vh] flex items-center justify-center pt-8 ",
+     "top": 114,
+     "h": 828,
+     "hScreens": 0.92,
+     "offGrid": 828,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 114
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "catalogo",
+     "cls": "py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+     "top": 942,
+     "h": 1093,
+     "hScreens": 1.21,
+     "offGrid": 193,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 942
+      },
+      {
+       "file": "desktop-sec-02-b.jpg",
+       "scrollY": 1135
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "cotizador",
+     "cls": "py-24 bg-gradient-to-b from-slate-950 via-slate-900 to-slate",
+     "top": 2035,
+     "h": 1165,
+     "hScreens": 1.29,
+     "offGrid": 265,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 2035
+      },
+      {
+       "file": "desktop-sec-03-b.jpg",
+       "scrollY": 2300
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "consignacion",
+     "cls": "py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+     "top": 3200,
+     "h": 937,
+     "hScreens": 1.04,
+     "offGrid": 37,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 3200
+      },
+      {
+       "file": "desktop-sec-04-b.jpg",
+       "scrollY": 3237
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "proceso",
+     "cls": "py-24 bg-gradient-to-b from-slate-950 via-slate-900 to-slate",
+     "top": 4137,
+     "h": 936,
+     "hScreens": 1.04,
+     "offGrid": 36,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 4137
+      },
+      {
+       "file": "desktop-sec-05-b.jpg",
+       "scrollY": 4173
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "contacto",
+     "cls": "py-20 bg-slate-950 border-t border-white/10",
+     "top": 5073,
+     "h": 473,
+     "hScreens": 0.53,
+     "offGrid": 473,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 5000,
+       "cutTop": 73,
+       "height": 473
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "footer",
+     "id": "",
+     "cls": "bg-slate-950 border-t border-white/10 text-slate-400 text-xs",
+     "top": 5546,
+     "h": 354,
+     "hScreens": 0.39,
+     "offGrid": 354,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 5000,
+       "cutTop": 546,
+       "height": 354
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-04T15:05:22.302Z"
+}

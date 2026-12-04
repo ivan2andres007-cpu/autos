@@ -1,1076 +1,543 @@
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<!doctype html>
+<html lang="es" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solar Import | Importación Directa y Venta de Vehículos en Paraguay</title>
-  <meta name="description" content="Especialistas en importación directa de vehículos de alta gama y utilitarios desde Corea del Sur y Estados Unidos a Paraguay. Catálogo de stock, cotizador en tiempo real y consignación segura.">
-  <meta name="keywords" content="importacion de autos paraguay, solar import, autos coreanos asuncion, santa fe paraguay, sorento, hilux 4x4, cotizador importacion paraguay">
-  
-  <!-- Open Graph / Redes Sociales -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Solar Import | Importación Directa & Venta de Vehículos">
-  <meta property="og:description" content="Tu próximo auto importado con precisión, garantía de 120 puntos y entrega llave en mano en Paraguay.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
-  <link rel="apple-touch-icon" href="assets/logo.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar Import: importación de vehículos en Paraguay</title>
+<meta name="description" content="Importación directa de vehículos desde Corea del Sur y Estados Unidos a Paraguay, con flete marítimo fijo de $2,200 USD y entrega llave en mano en Asunción.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solar Import: importación de vehículos en Paraguay">
+<meta property="og:description" content="Unidades certificadas sin siniestros y subastas con daños leves desde Corea del Sur y EE.UU., entregadas en Asunción.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f3ec">
+<!-- <link rel="canonical" href="https://[dominio-solar-import]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            solarNavy: '#1e3a8a',
-            solarDark: '#070b14',
-            solarSurface: '#0d1527',
-            solarCard: '#111c35',
-            solarCyan: '#38bdf8',
-            solarGreen: '#22c55e',
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
+<style>
+:root {
+  --p-bg: #f7f3ec; --p-surface: #ede6da; --p-ink: #2a2622; --p-muted: #665e55;
+  --p-accent: #7a4a2c; --p-accent-ink: #ffffff; --p-action: #7a4a2c; --p-action-ink: #ffffff;
+  --p-inv-bg: #2a2622; --p-inv-surface: #36322e; --p-inv-ink: #f7f3ec; --p-inv-muted: #a29e98;
+  --p-inv-accent: #f7f3ec; --p-inv-accent-ink: #2a2622; --p-inv-action: #f7f3ec; --p-inv-action-ink: #2a2622;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.86;
+}
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+/* Contenedores automotrices limpios 16:10 con fondo neutro claro listos para fotos reales del cliente */
+@media (min-width: 1024px) {
+  .hero--split .hero__media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    align-self: start;
+  }
+}
+@media (max-width: 1023px) {
+  .hero-facts {
+    display: none;
+  }
+}
+.slot-16x10 {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+}
+.slot-16x10 > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#vehiculos .panel {
+  --p-h: 256px;
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
+}
+#vehiculos .panel > a.m-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#vehiculos .panel > a.m-zoom > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#vehiculos h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+#proceso .mo-pc__visuals {
+  aspect-ratio: 16 / 10;
+  max-height: 392px;
+  background: var(--surface);
+}
+#proceso .mo-pc__visual {
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
+  overflow: hidden;
+}
+#proceso .mo-pc__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#q-origin, #q-segment { text-overflow: clip; }
 
-  <!-- Hoja de estilos personalizada con Tokens Apple y Emil Kowalski -->
-  <link rel="stylesheet" href="css/styles.css">
+/* Tarjeta plana de resumen del cotizador por rangos */
+.range-card {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+@media (max-width: 639px) {
+  .range-card {
+    gap: var(--s-4);
+    padding: var(--s-5);
+  }
+}
+.q-range-usd {
+  font: 500 clamp(26px, 2.8vw, 38px)/1.12 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
+}
+.q-range-pyg {
+  font-size: var(--t-small);
+  color: var(--ink);
+  margin: 0;
+}
+.q-bar-wrap {
+  display: grid;
+  gap: var(--s-2);
+}
+.q-bar-svg {
+  width: 100%;
+  height: 26px;
+  display: block;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.q-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.q-bar-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #vehiculos { --h: 2; }
+}
+@media (max-width: 639px) {
+  #vehiculos .panel { --p-h: auto; aspect-ratio: 16 / 10; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style id="solar-fixes">
+  #proceso .mo-pc__visual {
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+  }
+  #proceso .mo-pc__visual img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+  #calc-wa {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 0.9rem 1.25rem !important;
+    background: #1f1b18 !important;
+    color: #faf8f5 !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+  }
+  #calc-wa:hover {
+    opacity: 0.92;
+  }
+</style>
 </head>
+<body>
+<!-- type: service | site-kind: other
+     deal: palette warm-paper-walnut, type red-hat, hero split, nav nav-centre, footer footer-dark, close close-type, rhythm space, buttons block, mark ring
+     moments: pinned-chapters (#proceso) -->
 
-<body class="text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
-
-  <!-- Top Announcement Bar -->
-  <aside class="bg-gradient-to-r from-blue-950 via-slate-900 to-blue-950 border-b border-white/10 text-xs py-2 px-4 text-center">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div class="hidden sm:flex items-center gap-2 text-slate-400">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Próximo embarque marítimo Corea / EE.UU.: <strong>Cerrando cupos esta semana</strong></span>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top" aria-label="Solar Import"><img src="assets/logo.jpg" alt="Solar Import" width="133" height="24" fetchpriority="high"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#modalidades">Modalidades <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">Compra en origen</p>
+              <a href="#mod-certificados">Unidades sin siniestros<span>Corea del Sur y Estados Unidos</span></a>
+              <a href="#mod-subastas">Subastas con daños leves<span>Estética o chapa leve con ahorro</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Importación a Paraguay</p>
+              <a href="#vehiculos">Vehículos por segmento<span>Económicos, pickups y deportivos</span></a>
+              <a href="#cotizador">Cotizador por rangos<span>Envío fijo de $2,200 USD</span></a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="flex items-center justify-center sm:justify-end gap-5 w-full sm:w-auto text-slate-300">
-        <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          </svg>
-          Asunción, Paraguay
-        </span>
-        <a href="https://wa.me/595985440004" target="_blank" rel="noopener" class="flex items-center gap-1 text-emerald-400 font-semibold hover:underline">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.062-1.892-.475-1.564-.666-2.573-2.261-2.651-2.366-.079-.104-.633-.843-.633-1.609 0-.766.401-1.144.545-1.3.144-.156.315-.195.42-.195.105 0 .21.002.302.007.098.005.228-.037.357.272.131.314.446 1.088.485 1.167.039.079.066.171.013.276-.052.105-.079.171-.157.262-.079.092-.165.205-.236.276-.079.079-.161.165-.069.322.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.157.079.25.066.342-.039.092-.105.394-.459.499-.617.105-.158.21-.131.354-.079.144.053.918.433 1.076.512.157.079.262.118.302.184.039.066.039.381-.105.786z"/>
-          </svg>
-          +595 985 440 004
-        </a>
+      <div class="nav__item"><a class="nav__link" href="#vehiculos">Vehículos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#proceso">Proceso</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cotizador">Cotizador</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#cotizador">Cotizar importación</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- PANTALLA 1: HERO SPLIT -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Corea del Sur y Estados Unidos a Asunción</p>
+          <h1 id="hero-h">Importación de vehículos en Paraguay</h1>
+          <p class="hero__lead">Traemos autos, SUVs, camionetas y deportivos sobre pedido en dos modalidades: unidades certificadas sin siniestros o subastas con daños leves, con envío marítimo fijo de $2,200&nbsp;USD.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#cotizador">Cotizar importación<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#vehiculos">Ver vehículos</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Orígenes</dt><dd>Corea y EE.&nbsp;UU.</dd></div>
+            <div><dt>Envío marítimo</dt><dd>$2,200&nbsp;USD</dd></div>
+            <div><dt>Despacho y gastos</dt><dd>30% a 50%</dd></div>
+          </dl>
+        </div>
+        <div class="hero__media span-6 start-7">
+          <!-- FOTO CLIENTE 01 (portada): reemplazar por fotografía real de vehículo entregado en Asunción -->
+          <img src="assets/img/photo-f143599320-960.jpg" width="960" height="537" alt="SUV blanca estacionada frente a arquitectura clara en luz natural" style="--ly-pos: 50% 54%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+        </div>
       </div>
     </div>
-  </aside>
+  </section>
 
-  <!-- Header Flotante con Glassmorphism (Apple Design Material) -->
-  <header id="mainNavbar" class="glass-nav sticky top-0 z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
-      <a href="#inicio" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-400 p-0.5 shadow-lg shadow-blue-500/25 group-hover:shadow-blue-500/50 transition-all duration-300">
-          <div class="w-full h-full bg-slate-950 rounded-[10px] overflow-hidden flex items-center justify-center">
-            <img src="assets/logo.jpg" alt="Solar Import Logo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-          </div>
+  <!-- PANTALLA 2: DOS MODALIDADES DE COMPRA -->
+  <section class="section" id="modalidades" aria-labelledby="modalidades-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="modalidades-h">Dos modalidades de importación. <span class="muted">Historial intacto o ahorro en subasta.</span></h2>
         </div>
-        <div>
-          <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
-            SOLAR <span class="text-cyan-400">IMPORT</span>
-          </span>
-          <span class="text-[10px] tracking-widest text-slate-400 font-semibold block uppercase">Importación & Selección</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#inicio" class="hover:text-cyan-400 transition-colors">Inicio</a>
-        <a href="#catalogo" class="hover:text-cyan-400 transition-colors">Catálogo</a>
-        <a href="#cotizador" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
-          <span>Cotizador</span>
-          <span class="text-[10px] bg-blue-500/20 text-blue-300 font-bold px-1.5 py-0.5 rounded border border-blue-400/30">En Vivo</span>
-        </a>
-        <a href="#consignacion" class="hover:text-cyan-400 transition-colors">Consignación</a>
-        <a href="#proceso" class="hover:text-cyan-400 transition-colors">Proceso Seguro</a>
-        <a href="#contacto" class="hover:text-cyan-400 transition-colors">Contacto</a>
-      </nav>
-
-      <!-- Botones de Acción Derecha -->
-      <div class="hidden sm:flex items-center gap-3">
-        <!-- Switch de Moneda (USD / PYG) -->
-        <button 
-          onclick="toggleCurrency()" 
-          title="Alternar entre Dólares y Guaraníes"
-          class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-all"
-        >
-          <span class="text-slate-400">Moneda:</span>
-          <span id="currencyToggleLabel" class="text-cyan-400 font-bold">USD</span>
-        </button>
-
-        <!-- CTA WhatsApp Directo -->
-        <a 
-          href="https://wa.me/595985440004?text=Hola%20Solar%20Import,%20deseo%20asesoramiento%20sobre%20importaci%C3%B3n%20y%20veh%C3%ADculos%20en%20stock." 
-          target="_blank" 
-          rel="noopener"
-          class="btn-whatsapp px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2"
-        >
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.062-1.892-.475-1.564-.666-2.573-2.261-2.651-2.366-.079-.104-.633-.843-.633-1.609 0-.766.401-1.144.545-1.3.144-.156.315-.195.42-.195.105 0 .21.002.302.007.098.005.228-.037.357.272.131.314.446 1.088.485 1.167.039.079.066.171.013.276-.052.105-.079.171-.157.262-.079.092-.165.205-.236.276-.079.079-.161.165-.069.322.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.157.079.25.066.342-.039.092-.105.394-.459.499-.617.105-.158.21-.131.354-.079.144.053.918.433 1.076.512.157.079.262.118.302.184.039.066.039.381-.105.786z"/>
-          </svg>
-          <span>+595 985 440 004</span>
-        </a>
+        <ul class="rows">
+          <li id="mod-certificados">
+            <span class="rows__name">Unidades certificadas sin siniestros</span>
+            <p>Concesionarios de Corea del Sur (Encar) y EE.&nbsp;UU. (Carfax) con chasis y kilometraje verificados.</p>
+            <span class="rows__value">Sin siniestros</span>
+          </li>
+          <li id="mod-subastas">
+            <span class="rows__name">Vehículos de subasta con daños leves</span>
+            <p>Copart, IAAI y subastas coreanas con detalle estético o chapa leve y chasis sano para mayor ahorro.</p>
+            <span class="rows__value">Mayor ahorro</span>
+          </li>
+          <li id="mod-llave">
+            <span class="rows__name">Gestión llave en mano en Paraguay</span>
+            <p>Flete marítimo fijo en contenedor y despacho aduanero coordinado hasta la entrega en Asunción.</p>
+            <span class="rows__value">$2,200&nbsp;USD flete</span>
+          </li>
+        </ul>
       </div>
-
-      <!-- Mobile Menu Trigger -->
-      <button 
-        type="button" 
-        onclick="toggleMobileMenu()" 
-        aria-label="Abrir menú de navegación"
-        class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white"
-      >
-        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-
-    </div>
-
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-xl px-4 py-6 space-y-4">
-      <nav class="flex flex-col gap-3 font-semibold text-slate-200 text-base">
-        <a href="#inicio" onclick="closeMobileMenu()" class="py-2 border-b border-white/5">Inicio</a>
-        <a href="#catalogo" onclick="closeMobileMenu()" class="py-2 border-b border-white/5">Catálogo de Vehículos</a>
-        <a href="#cotizador" onclick="closeMobileMenu()" class="py-2 border-b border-white/5 flex items-center justify-between">
-          <span>Cotizador en Tiempo Real</span>
-          <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">En Vivo</span>
-        </a>
-        <a href="#consignacion" onclick="closeMobileMenu()" class="py-2 border-b border-white/5">Consignar mi Auto</a>
-        <a href="#proceso" onclick="closeMobileMenu()" class="py-2 border-b border-white/5">Proceso de Importación</a>
-        <a href="#contacto" onclick="closeMobileMenu()" class="py-2 border-b border-white/5">Contacto</a>
-      </nav>
-
-      <div class="pt-3 flex flex-col gap-3">
-        <button 
-          onclick="toggleCurrency()" 
-          class="w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm font-semibold text-center flex items-center justify-center gap-2 text-slate-300"
-        >
-          <span>Cambiar Moneda Visualizada:</span>
-          <span class="text-cyan-400 font-bold">USD / PYG</span>
-        </button>
-
-        <a 
-          href="https://wa.me/595985440004?text=Hola%20Solar%20Import,%20deseo%20asesoramiento%20sobre%20importaci%C3%B3n." 
-          target="_blank" 
-          rel="noopener"
-          class="btn-whatsapp w-full py-3 rounded-xl text-sm font-bold text-center flex items-center justify-center gap-2"
-        >
-          <span>Chatear por WhatsApp (+595 985 440 004)</span>
-        </a>
+      <div class="span-6 start-7">
+        <!-- FOTO CLIENTE 02 (16:10): reemplazar por fotografía real de SUV o sedán importado de Corea/EE.UU. -->
+        <div class="frame frame--photo slot-16x10">
+          <img class="frame__img" src="assets/img/photo-f153673439-960.jpg" srcset="assets/img/photo-f153673439-500.jpg 500w, assets/img/photo-f153673439-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="722" alt="SUV gris oscuro estacionada frente a muro de piedra clara" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
+        </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section id="inicio" class="relative min-h-[92vh] flex items-center justify-center pt-8 pb-20 overflow-hidden">
-      <!-- Fondo automotriz con overlay cinematográfico de lujo -->
-      <div class="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85" 
-          alt="Vehículos de lujo importados" 
-          class="w-full h-full object-cover object-center filter brightness-[0.28] contrast-[1.1]"
-        />
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/60 to-slate-950"></div>
-        <div class="absolute inset-0 bg-radial-gradient from-transparent via-slate-950/50 to-slate-950"></div>
+  <!-- PANTALLA 3: VEHÍCULOS POR SEGMENTO (CONTENEDORES 16:10 SIN BADGES NI PIES DE FOTO) -->
+  <section class="section" id="vehiculos" aria-labelledby="vehiculos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="vehiculos-h">Vehículos por segmento. <span class="muted">Búsqueda sobre pedido en 3 líneas de presupuesto.</span></h2>
       </div>
-
-      <!-- Partículas de luz / Acento radial -->
-      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
-
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-        
-        <!-- Badge superior de excelencia -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-semibold backdrop-blur-md mb-8 animate-fade-in">
-          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-          <span>Líderes en Importación Directa & Gestión Aduanera en Paraguay</span>
-        </div>
-
-        <!-- Título Principal Impactante (Apple Display Typography) -->
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl leading-[1.08] mb-6">
-          Tu próximo vehículo, <br class="hidden sm:block" />
-          <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-white bg-clip-text text-transparent">
-            importado con precisión
-          </span> y garantía total.
-        </h1>
-
-        <!-- Subtítulo Enfocado -->
-        <p class="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-10">
-          Accede directamente a unidades seleccionadas de <strong>Corea del Sur y Estados Unidos</strong>. 
-          Inspección mecánica rigurosa de 120 puntos, historial certificado libre de siniestros y despacho aduanero llave en mano.
-        </p>
-
-        <!-- CTA Dual Principal -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md mx-auto mb-16">
-          <a 
-            href="#catalogo" 
-            class="btn-primary w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold text-center flex items-center justify-center gap-2 shadow-xl shadow-blue-600/25"
-          >
-            <span>Ver Catálogo en Stock</span>
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
-          <a 
-            href="#consignacion" 
-            class="btn-glass w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold text-center flex items-center justify-center gap-2 hover:bg-white/10"
-          >
-            <span>Consignar mi Auto</span>
-            <svg class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- Barra de Métricas y Confianza (Stats) -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 w-full max-w-5xl pt-10 border-t border-white/10">
-          <div class="glass-panel p-4 rounded-2xl text-center">
-            <span class="text-2xl sm:text-3xl font-extrabold text-cyan-400 block">+850</span>
-            <span class="text-xs text-slate-400 font-medium">Vehículos Entregados en PY</span>
-          </div>
-          <div class="glass-panel p-4 rounded-2xl text-center">
-            <span class="text-2xl sm:text-3xl font-extrabold text-blue-400 block">120 Pts</span>
-            <span class="text-xs text-slate-400 font-medium">Inspección Mecánica y Escáner</span>
-          </div>
-          <div class="glass-panel p-4 rounded-2xl text-center">
-            <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400 block">21 Días</span>
-            <span class="text-xs text-slate-400 font-medium">Tiempo Promedio Consignación</span>
-          </div>
-          <div class="glass-panel p-4 rounded-2xl text-center">
-            <span class="text-2xl sm:text-3xl font-extrabold text-white block">100%</span>
-            <span class="text-xs text-slate-400 font-medium">Despacho Aduanero Legal</span>
-          </div>
-        </div>
-
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3><a class="m-link--bare" href="#cotizador" data-pick-segment="economico">Autos y camionetas económicas</a></h3>
+          <p>Compactos urbanos y utilitarios de bajo consumo para uso diario en Asunción y ruta.</p>
+          <!-- FOTO CLIENTE 03 (16:10): reemplazar por foto real de auto o camioneta económica -->
+          <div class="panel"><a class="m-zoom" href="#cotizador" data-pick-segment="economico" tabindex="-1" aria-hidden="true"><img class="frame__img" src="assets/img/photo-f141720544-960.jpg" srcset="assets/img/photo-f141720544-500.jpg 500w, assets/img/photo-f141720544-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 33vw" width="960" height="540" alt="Camioneta utilitaria blanca exhibida en salón luminoso" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3><a class="m-link--bare" href="#cotizador" data-pick-segment="pickup-med">Autos sedanes y camionetas medianas</a></h3>
+          <p>Berlinas ejecutivas, SUVs familiares de 5 o 7 plazas y pickups doble cabina 4x4 verificadas.</p>
+          <!-- FOTO CLIENTE 04 (16:10): reemplazar por foto real de sedán mediano o pickup 4x4 -->
+          <div class="panel"><a class="m-zoom" href="#cotizador" data-pick-segment="pickup-med" tabindex="-1" aria-hidden="true"><img class="frame__img" src="assets/img/photo-f125387331-960.jpg" srcset="assets/img/photo-f125387331-500.jpg 500w, assets/img/photo-f125387331-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 33vw" width="960" height="547" alt="Camioneta pickup doble cabina plateada en luz diurna" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3><a class="m-link--bare" href="#cotizador" data-pick-segment="deportivo">Camionetas de alta gama y autos deportivos</a></h3>
+          <p>SUVs ejecutivas y coupés deportivos sobre pedido desde Corea del Sur y Estados Unidos.</p>
+          <!-- FOTO CLIENTE 05 (16:10): reemplazar por foto real de SUV de gama alta o deportivo -->
+          <div class="panel"><a class="m-zoom" href="#cotizador" data-pick-segment="deportivo" tabindex="-1" aria-hidden="true"><img class="frame__img" src="assets/img/photo-f113300686-960.jpg" srcset="assets/img/photo-f113300686-500.jpg 500w, assets/img/photo-f113300686-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 33vw" width="960" height="455" alt="Coupé deportivo blanco estacionado frente a fachada gris clara" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a></div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- CATÁLOGO INTERACTIVO DE VEHÍCULOS -->
-    <section id="catalogo" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
-            Inventario & Selección
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Catálogo de Vehículos</h2>
-          <p class="text-slate-400 text-sm mt-1 max-w-xl">
-            Unidades en stock inmediato en Asunción, embarques en tránsito marítimo y pedidos especiales con certificación verificada.
-          </p>
+  <!-- PANTALLAS 4 Y 5: PROCESO EN 3 ETAPAS (MOMENTO PINNED-CHAPTERS) -->
+  <section class="section" id="proceso" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="proceso-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="proceso-h">Proceso de importación en 3 etapas</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>1. Selección e informe en origen</h3>
+            <p>Revisamos unidades sin siniestros en Encar o Carfax y subastas con daños leves en Copart o IAAI. Recibes fotos e historial antes de comprar.</p>
+            <!-- FOTO CLIENTE 06 (16:10): reemplazar por foto de verificación e interior de vehículo -->
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f168159422-960.jpg" srcset="assets/img/photo-f168159422-500.jpg 500w, assets/img/photo-f168159422-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="688" alt="Interior y volante de vehículo inspeccionado en luz clara" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>2. Embarque marítimo de $2,200&nbsp;USD</h3>
+            <p>Coordinamos el pago en origen, el traslado al puerto de salida y el flete marítimo fijo en contenedor desde Corea del Sur o Estados Unidos.</p>
+            <!-- FOTO CLIENTE 07 (16:10): reemplazar por foto de consolidación en puerto de embarque -->
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f30084630-960.jpg" srcset="assets/img/photo-f30084630-500.jpg 500w, assets/img/photo-f30084630-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="640" alt="Grúas pórtico y contenedores en terminal portuaria" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>3. Despacho y entrega en Asunción</h3>
+            <p>Gestionamos aduana, tributos y gastos operativos en Paraguay (estimados entre 30% y 50% del valor en origen) hasta entregarte las llaves.</p>
+            <!-- FOTO CLIENTE 08 (16:10): reemplazar por foto de arribo o entrega llave en mano en Paraguay -->
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f170706793-960.jpg" srcset="assets/img/photo-f170706793-500.jpg 500w, assets/img/photo-f170706793-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="545" alt="Buque portacontenedores junto a grúa de descarga en terminal marítima" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 6: PREGUNTAS FRECUENTES ABIERTAS -->
+  <section class="section" id="preguntas" aria-label="Preguntas frecuentes FAQ">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="preguntas-h">Preguntas frecuentes sobre importación</h2>
+          <p>Criterios de compra en Corea del Sur y Estados Unidos, costos aduaneros y trato directo en Paraguay.</p>
         </div>
-
-        <!-- Contador dinámico de resultados -->
-        <div class="flex items-center gap-3">
-          <span id="catalogCount" class="text-xs font-semibold text-slate-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-            Cargando inventario...
-          </span>
-          <button 
-            onclick="resetFilters()" 
-            class="text-xs text-cyan-400 hover:text-cyan-300 font-medium underline flex items-center gap-1"
-          >
-            Limpiar filtros
-          </button>
+        <p><a class="link" href="#cotizador">Ir al cotizador por rangos</a></p>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item">
+          <h3>¿Qué cambia entre vehículos sin siniestros y subasta leve?</h3>
+          <p>Las unidades certificadas provienen de concesionarios con historial limpio en Encar o Carfax. Los autos de subasta presentan daños leves de estética o chapa sin daño estructural, permitiendo mayor ahorro.</p>
+        </div>
+        <div class="faq__item">
+          <h3>¿Por qué el cotizador muestra un rango del 30% al 50%?</h3>
+          <p>Los tributos aduaneros y gastos operativos en Paraguay varían según año, cilindrada y aforo fiscal. Sumar $2,200&nbsp;USD de flete más entre 30% y 50% ofrece una referencia realista.</p>
+        </div>
+        <div class="faq__item">
+          <h3>¿Puedo enviar el enlace de un auto visto en subasta?</h3>
+          <p>Sí. Envíanos por WhatsApp el enlace o lote de Encar, Copart o IAAI y revisamos estado, historial y presupuesto estimado puesto en Asunción antes de ofertar.</p>
+        </div>
+        <div class="faq__item">
+          <h3>¿Qué tipos de vehículos importan sobre pedido?</h3>
+          <p>Trabajamos en seis segmentos: autos económicos, camionetas económicas, sedanes medianos, pickups medianas 4x4, SUVs de gama alta y deportivos desde Corea del Sur y EE.&nbsp;UU.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- BARRA DE FILTROS AVANZADOS EN TIEMPO REAL -->
-      <div class="glass-panel rounded-2xl p-5 mb-10 border border-white/10 shadow-2xl">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          
-          <!-- Buscador por texto -->
-          <div class="md:col-span-4 relative">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input 
-              type="text" 
-              id="searchInput" 
-              placeholder="Buscar por modelo, marca o motor..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 transition-colors"
-            />
-          </div>
-
-          <!-- Selector de Marca -->
-          <div class="md:col-span-3">
-            <select 
-              id="brandFilterSelect"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
-            >
-              <option value="all">Todas las Marcas</option>
-              <option value="Chevrolet">Chevrolet</option>
-              <option value="Ford">Ford</option>
-              <option value="Hyundai">Hyundai</option>
-              <option value="Kia">Kia</option>
-              <option value="Toyota">Toyota</option>
-              <option value="BMW">BMW</option>
-              <option value="Mercedes-Benz">Mercedes-Benz</option>
-              <option value="Audi">Audi</option>
+  <!-- PANTALLA 7: COTIZADOR DE IMPORTACIÓN POR RANGOS -->
+  <section class="section" id="cotizador" aria-label="Cotizador de precios pricing">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="cotizador-h">Cotizador de importación por rangos</h2>
+          <p>Calcula un rango orientativo sumando el envío fijo de $2,200&nbsp;USD y entre 30% y 50% del valor en origen para despacho, impuestos y gestión.</p>
+        </div>
+        <div class="form" role="group" aria-labelledby="cotizador-h">
+          <div class="field">
+            <label for="q-origin">Modalidad y país de origen</label>
+            <select id="q-origin" name="origin">
+              <option value="corea-certificado">Corea del Sur — Sin siniestros</option>
+              <option value="corea-subasta">Corea del Sur — Subasta daños leves</option>
+              <option value="eeuu-certificado">EE. UU. — Sin siniestros</option>
+              <option value="eeuu-subasta">EE. UU. — Subasta daños leves</option>
             </select>
           </div>
-
-          <!-- Selector de Año Mínimo -->
-          <div class="md:col-span-2">
-            <select 
-              id="yearFilterSelect"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
-            >
-              <option value="0">Cualquier Año</option>
-              <option value="2024">Año 2024</option>
-              <option value="2023">2023 o superior</option>
-              <option value="2022">2022 o superior</option>
-              <option value="2020">2020 o superior</option>
-              <option value="2017">2017 o superior</option>
+          <div class="field">
+            <label for="q-segment">Segmento del vehículo</label>
+            <select id="q-segment" name="segment">
+              <option value="economico">Auto económico</option>
+              <option value="suv-eco">Camioneta o SUV económica</option>
+              <option value="mediano" selected>Auto o sedán mediano</option>
+              <option value="pickup-med">Camioneta o pickup mediana 4x4</option>
+              <option value="alta-gama">Camioneta o SUV de gama alta</option>
+              <option value="deportivo">Coupé o auto deportivo</option>
             </select>
           </div>
-
-          <!-- Ordenamiento -->
-          <div class="md:col-span-3">
-            <select 
-              id="sortSelect"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
-            >
-              <option value="featured">Ordenar: Destacados</option>
-              <option value="price-asc">Precio: Menor a Mayor</option>
-              <option value="price-desc">Precio: Mayor a Menor</option>
-              <option value="year-desc">Año: Más Recientes</option>
-              <option value="mileage-asc">Menor Kilometraje</option>
-            </select>
+          <div class="field">
+            <label for="q-fob">Valor del vehículo en origen (USD)</label>
+            <input id="q-fob" name="fob" type="text" inputmode="numeric" value="15,000" autocomplete="off">
           </div>
-
-        </div>
-
-        <!-- Fila de Chips de Carrocería & Slider de Precio -->
-        <div class="mt-5 pt-4 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          
-          <!-- Chips de Carrocería -->
-          <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-            <span class="text-xs font-semibold text-slate-400 mr-1 flex-shrink-0">Tipo:</span>
-            <button class="chip-filter bodytype-chip active" data-type="all">Todos</button>
-            <button class="chip-filter bodytype-chip" data-type="SUV">SUV</button>
-            <button class="chip-filter bodytype-chip" data-type="Sedán">Sedán</button>
-            <button class="chip-filter bodytype-chip" data-type="Pickup">Pickup 4x4</button>
-            <button class="chip-filter bodytype-chip" data-type="Deportivo">Deportivo</button>
-          </div>
-
-          <!-- Slider de Presupuesto Máximo -->
-          <div class="flex items-center gap-4 min-w-[280px]">
-            <div class="flex-1">
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-400">Presupuesto Máximo:</span>
-                <span id="priceRangeDisplay" class="font-bold text-cyan-400">$90,000 USD</span>
-              </div>
-              <input 
-                type="range" 
-                id="priceRangeInput" 
-                min="25000" 
-                max="90000" 
-                step="5000" 
-                value="90000"
-                class="w-full"
-              />
-            </div>
-          </div>
-
+          <p class="t-small">Incluye traslado interno al puerto de embarque, consolidación marítima y gestión documental en Asunción.</p>
         </div>
       </div>
 
-      <!-- GRID REACTIVO DE VEHÍCULOS -->
-      <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Renderizado dinámicamente vía app.js -->
-      </div>
-
-    </section>
-
-    <!-- SECCIÓN INTERACTIVA DE COTIZACIÓN DE IMPORTACIÓN EN TIEMPO REAL -->
-    <section id="cotizador" class="py-24 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-y border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
-            Transparencia Total
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Cotizador de Importación en Tiempo Real</h2>
-          <p class="text-slate-300 text-base mt-3">
-            Calcula con exactitud matemática el flete marítimo, seguro internacional y costos de despacho aduanero hasta tener tu auto en Asunción.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          <!-- Columna Izquierda: Parámetros del Vehículo -->
-          <div class="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-8 space-y-6">
-            
-            <!-- 1. Selección de Origen -->
-            <div>
-              <label class="block text-xs font-bold tracking-wider uppercase text-slate-300 mb-3">
-                1. Selecciona el País de Origen
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button 
-                  type="button" 
-                  class="calc-origin-btn active p-3 rounded-xl border border-blue-500 bg-blue-600/20 text-left transition-all"
-                  data-origin="korea"
-                >
-                  <span class="text-xl block mb-1">🇰🇷</span>
-                  <span class="text-xs font-bold text-white block">Corea del Sur</span>
-                  <span class="text-[10px] text-slate-400">Incheon / Busan</span>
-                </button>
-
-                <button 
-                  type="button" 
-                  class="calc-origin-btn p-3 rounded-xl border border-white/10 hover:border-white/20 text-left transition-all"
-                  data-origin="usa"
-                >
-                  <span class="text-xl block mb-1">🇺🇸</span>
-                  <span class="text-xs font-bold text-white block">Estados Unidos</span>
-                  <span class="text-[10px] text-slate-400">Miami / Houston / NJ</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- 2. Tipo de Carrocería -->
-            <div>
-              <label class="block text-xs font-bold tracking-wider uppercase text-slate-300 mb-2">
-                2. Categoría del Vehículo
-              </label>
-              <select 
-                id="calcTypeSelect"
-                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500 font-medium"
-              >
-                <option value="suv">SUV / Camioneta Familiar (Más popular)</option>
-                <option value="sedan">Sedán Ejecutivo / Compacto</option>
-                <option value="pickup">Pickup 4x4 / Trabajo Pesado</option>
-                <option value="luxury">Deportivo / Alta Gama Premium</option>
-              </select>
-            </div>
-
-            <!-- 3. Valor FOB de Compra en Origen -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-bold tracking-wider uppercase text-slate-300">
-                  3. Valor Estimado de Compra en Origen (FOB)
-                </label>
-                <div class="flex items-center gap-1 bg-slate-900 px-3 py-1 rounded-lg border border-white/15">
-                  <span class="text-xs text-slate-400">$</span>
-                  <input 
-                    type="number" 
-                    id="calcFobInput" 
-                    value="22000" 
-                    min="5000" 
-                    max="80000" 
-                    step="500" 
-                    class="w-24 bg-transparent text-sm font-extrabold text-cyan-400 focus:outline-none text-right"
-                  />
-                  <span class="text-xs text-slate-400">USD</span>
-                </div>
-              </div>
-              <input 
-                type="range" 
-                id="calcFobSlider" 
-                min="5000" 
-                max="80000" 
-                step="500" 
-                value="22000"
-                class="w-full mt-2"
-              />
-              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
-                <span>$5,000 USD (Económico)</span>
-                <span>$40,000 USD (Media Gama)</span>
-                <span>$80,000 USD (Gama Alta)</span>
-              </div>
-            </div>
-
-            <!-- Nota sobre la ruta seleccionada -->
-            <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-500/20 flex items-start gap-3">
-              <svg class="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div>
-                <span class="text-xs font-bold text-white block mb-0.5">Detalle logístico de la ruta:</span>
-                <p id="calcRouteNote" class="text-xs text-slate-300 leading-relaxed">
-                  Cargando notas de la ruta...
-                </p>
-              </div>
-            </div>
-
+      <div class="span-6 start-7">
+        <div class="range-card card m-nolift">
+          <div>
+            <p class="t-label muted">Rango estimado puesto en Paraguay</p>
+            <p class="q-range-usd" id="q-range-usd">$21,700 – $24,700&nbsp;USD</p>
+            <p class="q-range-pyg"><span id="q-range-pyg-vals">Aprox. Gs.&nbsp;170.340.000 a Gs.&nbsp;193.900.000</span> <span data-assumed>(cambio ref. 7.850&nbsp;Gs/USD)</span></p>
           </div>
 
-          <!-- Columna Derecha: Desglose y Total Puesto en Asunción -->
-          <div class="lg:col-span-5 glass-panel rounded-2xl p-6 sm:p-8 border-t-2 border-t-cyan-400 shadow-2xl relative">
-            
-            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-              <span class="text-xs font-bold tracking-widest uppercase text-slate-400">Liquidación Estimada</span>
-              <span id="calcOriginBadge" class="text-xs font-bold text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded-lg border border-cyan-500/30">
-                🇰🇷 Corea del Sur
-              </span>
-            </div>
-
-            <!-- Desglose de Costos Detallado (6 Puntos) -->
-            <div class="space-y-3.5 text-sm mb-8">
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-slate-400 text-xs sm:text-sm">1. Valor FOB Compra Origen:</span>
-                <span id="calcFobDisplay" class="font-bold text-white whitespace-nowrap">$22,000 USD</span>
-              </div>
-
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-slate-400 text-xs sm:text-sm">2. Flete Marítimo + Seguro de Carga:</span>
-                <span id="calcFreightDisplay" class="font-bold text-white whitespace-nowrap">$3,400 USD</span>
-              </div>
-
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-slate-400 text-xs sm:text-sm">3. Despacho Aduanero, Aranceles e IVA (Estimado PY):</span>
-                <span id="calcCustomsDisplay" class="font-bold text-white whitespace-nowrap">$8,890 USD</span>
-              </div>
-
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-slate-400 text-xs sm:text-sm">4. Tasas Portuarias, Terminal y Almacenaje:</span>
-                <span id="calcPortDisplay" class="font-bold text-white whitespace-nowrap">$1,200 USD</span>
-              </div>
-
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-slate-400 text-xs sm:text-sm">5. Flete Terrestre Interno (Cigüeña / Tráiler):</span>
-                <span id="calcInlandFreightDisplay" class="font-bold text-white whitespace-nowrap">$600 USD</span>
-              </div>
-
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-slate-400 text-xs sm:text-sm">6. Gestión Operativa, Homologación y Trámites Consulares:</span>
-                <span id="calcOpsDisplay" class="font-bold text-white whitespace-nowrap">$5,820 USD</span>
-              </div>
-
-              <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                <span>Tiempo estimado de tránsito marítimo:</span>
-                <span id="calcTransitDays" class="font-bold text-emerald-400">35 a 45 días</span>
-              </div>
-            </div>
-
-            <!-- Total Final Estimado -->
-            <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-900/60 to-slate-950 border border-blue-500/30 text-center mb-6">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300 block mb-1">
-                Costo Total Llave en Mano Asunción
-              </span>
-              <span id="calcTotalLandedUSD" class="text-3xl sm:text-4xl font-black text-white tracking-tight block">
-                $41,910 USD
-              </span>
-              <span id="calcTotalLandedPYG" class="text-xs sm:text-sm font-semibold text-cyan-300 block mt-1">
-                Aprox. Gs. 328.994.000
-              </span>
-            </div>
-
-            <!-- Badge de Ahorro Comparativo -->
-            <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-center mb-6">
-              <span id="calcSavingsDisplay" class="text-xs font-bold text-emerald-300">
-                Ahorro estimado: $9,220 USD frente a precio promedio local
-              </span>
-            </div>
-
-            <!-- CTA Directo de WhatsApp con Simulación -->
-            <a 
-              id="calcWhatsAppBtn" 
-              href="#" 
-              target="_blank" 
-              rel="noopener"
-              class="btn-whatsapp w-full py-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 shadow-xl"
-            >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.062-1.892-.475-1.564-.666-2.573-2.261-2.651-2.366-.079-.104-.633-.843-.633-1.609 0-.766.401-1.144.545-1.3.144-.156.315-.195.42-.195.105 0 .21.002.302.007.098.005.228-.037.357.272.131.314.446 1.088.485 1.167.039.079.066.171.013.276-.052.105-.079.171-.157.262-.079.092-.165.205-.236.276-.079.079-.161.165-.069.322.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.157.079.25.066.342-.039.092-.105.394-.459.499-.617.105-.158.21-.131.354-.079.144.053.918.433 1.076.512.157.079.262.118.302.184.039.066.039.381-.105.786z"/>
-              </svg>
-              <span>Solicitar Esta Importación por WhatsApp</span>
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECCIÓN DE VEHÍCULOS EN CONSIGNACIÓN ("Dónde y Cómo Dejar tu Auto") -->
-    <section id="consignacion" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Beneficios de la Consignación -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-            Venta Rápida & Segura
-          </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
-            ¿Dónde y cómo dejar tu auto? Consigna con <span class="text-blue-400">Solar Import</span>.
-          </h2>
-          <p class="text-slate-300 text-base leading-relaxed">
-            Olvídate de atender llamadas extrañas, coordinar visitas riesgosas con desconocidos o negociar ofertas por debajo del valor real. Nosotros vendemos tu vehículo al mejor precio de mercado mientras descansas.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div class="glass-panel p-4 rounded-xl border border-white/10">
-              <div class="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold mb-2">
-                1
-              </div>
-              <h3 class="text-sm font-bold text-white mb-1">Venta Promedio en 21 Días</h3>
-              <p class="text-xs text-slate-400 leading-snug">
-                Nuestra cartera de clientes activos y compradores precalificados acelera el cierre de la venta.
-              </p>
-            </div>
-
-            <div class="glass-panel p-4 rounded-xl border border-white/10">
-              <div class="w-8 h-8 rounded-lg bg-emerald-600/20 text-emerald-400 flex items-center justify-center font-bold mb-2">
-                2
-              </div>
-              <h3 class="text-sm font-bold text-white mb-1">Marketing Digital 4K</h3>
-              <p class="text-xs text-slate-400 leading-snug">
-                Producción fotográfica profesional, reels en redes sociales y máxima visibilidad en canales de compradores precalificados.
-              </p>
-            </div>
-
-            <div class="glass-panel p-4 rounded-xl border border-white/10">
-              <div class="w-8 h-8 rounded-lg bg-amber-600/20 text-amber-400 flex items-center justify-center font-bold mb-2">
-                3
-              </div>
-              <h3 class="text-sm font-bold text-white mb-1">Custodia y Seguro 24/7</h3>
-              <p class="text-xs text-slate-400 leading-snug">
-                Tu unidad asegurada y resguardada con póliza de cobertura total durante todo el proceso de consignación.
-              </p>
-            </div>
-
-            <div class="glass-panel p-4 rounded-xl border border-white/10">
-              <div class="w-8 h-8 rounded-lg bg-purple-600/20 text-purple-400 flex items-center justify-center font-bold mb-2">
-                4
-              </div>
-              <h3 class="text-sm font-bold text-white mb-1">Gestión Legal Completa</h3>
-              <p class="text-xs text-slate-400 leading-snug">
-                Escribanía, verificación de títulos, libre de gravamen y transferencia notarial sin dolores de cabeza.
-              </p>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-900 border border-white/10 text-xs text-slate-300 flex items-center gap-3">
-            <span class="text-2xl">⚡</span>
-            <div>
-              <strong>Atención Personalizada:</strong> Asesoramiento directo y coordinación de entregas en Asunción, Paraguay.
-              <br class="hidden sm:inline"> Atendemos de Lunes a Viernes de 08:00 a 18:00 hs y Sábados hasta las 13:00 hs.
-            </div>
-          </div>
-        </div>
-
-        <!-- Formulario Rápido de Agendamiento de Tasación -->
-        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-10 border border-white/15 shadow-2xl relative">
-          <div class="absolute -top-3 right-6 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
-            Tasación Sin Costo
-          </div>
-
-          <h3 class="text-2xl font-extrabold text-white mb-2">Agendar Tasación de mi Auto</h3>
-          <p class="text-xs text-slate-400 mb-6">Completa los datos básicos de tu vehículo y un asesor te contactará de inmediato por WhatsApp.</p>
-
-          <form id="consignmentForm" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1.5">Marca del Vehículo *</label>
-                <input 
-                  type="text" 
-                  name="carBrand" 
-                  placeholder="Ej: Hyundai, Toyota, BMW" 
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1.5">Modelo y Versión *</label>
-                <input 
-                  type="text" 
-                  name="carModel" 
-                  placeholder="Ej: Santa Fe 2.2 CRDi, Hilux SRV" 
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1.5">Año de Fabricación *</label>
-                <input 
-                  type="number" 
-                  name="carYear" 
-                  placeholder="Ej: 2022" 
-                  min="2012" 
-                  max="2026" 
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1.5">Kilometraje Aprox.</label>
-                <input 
-                  type="number" 
-                  name="carMileage" 
-                  placeholder="Ej: 35000" 
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1.5">Valor Pretendido (USD)</label>
-                <input 
-                  type="number" 
-                  name="carPrice" 
-                  placeholder="Ej: 38000" 
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1.5">Tu Número de WhatsApp *</label>
-              <div class="relative">
-                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">🇵🇾 +595</span>
-                <input 
-                  type="tel" 
-                  name="userPhone" 
-                  placeholder="981 123 456" 
-                  required
-                  class="w-full pl-20 pr-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500"
-                />
-              </div>
-            </div>
-
-            <div class="pt-2">
-              <button 
-                type="submit"
-                class="btn-primary w-full py-4 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 shadow-xl"
-              >
-                <span>Solicitar Tasación Inmediata</span>
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-              <p class="text-[11px] text-center text-slate-400 mt-2">
-                🔒 Tus datos están protegidos. Sin compromiso ni comisiones ocultas.
-              </p>
-            </div>
-          </form>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- SECCIÓN DE CONFIANZA / PROCESO DE IMPORTACIÓN (Roadmap 4 Pasos) -->
-    <section id="proceso" class="py-24 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider mb-3">
-            El Camino de tu Vehículo
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Transparencia y Seguridad de Principio a Fin</h2>
-          <p class="text-slate-300 text-base mt-3">
-            Cada vehículo importado por Solar Import cumple con una estricta cadena de custodia y verificación legal.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          
-          <!-- Paso 1 -->
-          <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center text-xl font-black mb-4">
-              01
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Búsqueda & Selección</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Filtramos entre miles de unidades en subastas oficiales (Manheim, Copart, Encar) y dealers oficiales en Corea del Sur y EE.UU., descartando autos con daños estructurales o inundaciones.
-            </p>
-            <div class="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 text-[11px] text-cyan-300 font-semibold">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-              </svg>
-              <span>Historial Carfax / Encar</span>
-            </div>
-          </div>
-
-          <!-- Paso 2 -->
-          <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center text-xl font-black mb-4">
-              02
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Inspección de 120 Puntos</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Nuestros inspectores mecánicos en origen realizan escaneo de motor y transmisión, medición del espesor de pintura en chasis y prueba de compresión antes de transferir.
-            </p>
-            <div class="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 text-[11px] text-cyan-300 font-semibold">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-              </svg>
-              <span>Video reporte completo</span>
-            </div>
-          </div>
-
-          <!-- Paso 3 -->
-          <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center text-xl font-black mb-4">
-              03
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Embarque & Seguro</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Consolidación en contenedor marítimo seguro con seguro contra todo riesgo. Seguimiento satelital de la nave en tiempo real desde el puerto de salida hasta Paraguay.
-            </p>
-            <div class="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 text-[11px] text-cyan-300 font-semibold">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-              </svg>
-              <span>Tracking en vivo para ti</span>
-            </div>
-          </div>
-
-          <!-- Paso 4 -->
-          <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl font-black mb-4">
-              04
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Despacho & Llave en Mano</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Nacionalización aduanera completa ante la DNA en Asunción, verificación notarial, detallado y pulido estético final para que lo retires listo para rodar.
-            </p>
-            <div class="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 text-[11px] text-emerald-300 font-semibold">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-              </svg>
-              <span>Garantía Solar Certificada</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Pilares de Confianza y Garantía -->
-        <div class="mt-16 glass-panel rounded-2xl p-8 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
-              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-lg font-bold text-white">Garantía Escrita Solar Import</h4>
-              <p class="text-xs text-slate-300 max-w-xl mt-0.5">
-                Respaldamos cada unidad con certificación de odómetro real y póliza de garantía mecánica de motor y caja por 6 meses o 10.000 kilómetros.
-              </p>
-            </div>
-          </div>
-
-          <a 
-            href="https://wa.me/595985440004?text=Hola%20Solar%20Import,%20deseo%20conocer%20m%C3%A1s%20sobre%20las%20garant%C3%ADas%20de%20importaci%C3%B3n." 
-            target="_blank" 
-            rel="noopener"
-            class="btn-primary px-6 py-3 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-2"
-          >
-            <span>Consultar Términos con un Asesor</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          <div class="q-bar-wrap">
+            <svg class="q-bar-svg" id="q-bar" role="img" aria-label="Composición estimada entre valor del vehículo, envío marítimo fijo y gastos de nacionalización" viewBox="0 0 480 26" preserveAspectRatio="none">
+              <rect id="q-bar-fob" x="0" y="0" width="286" height="26" rx="3" fill="#2a2622"/>
+              <rect id="q-bar-ship" x="290" y="0" width="42" height="26" rx="3" fill="#7a4a2c"/>
+              <rect id="q-bar-tax" x="336" y="0" width="144" height="26" rx="3" fill="#b7aa98"/>
             </svg>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECCIÓN DE CONTACTO -->
-    <section id="contacto" class="py-20 bg-slate-950 border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <div class="lg:col-span-6 space-y-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Atención Personalizada</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Contáctanos Directamente</h2>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              Te asesoramos de forma personalizada en cada etapa de la importación de tu vehículo. Coordinamos la selección en origen, la revisión documental de aduana y la entrega llave en mano en Paraguay.
-            </p>
-
-            <div class="space-y-3 pt-3 text-sm text-slate-300">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  </svg>
-                </div>
-                <span>Asunción, Paraguay (Entregas y gestión en todo el país)</span>
-              </div>
-
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.062-1.892-.475-1.564-.666-2.573-2.261-2.651-2.366-.079-.104-.633-.843-.633-1.609 0-.766.401-1.144.545-1.3.144-.156.315-.195.42-.195.105 0 .21.002.302.007.098.005.228-.037.357.272.131.314.446 1.088.485 1.167.039.079.066.171.013.276-.052.105-.079.171-.157.262-.079.092-.165.205-.236.276-.079.079-.161.165-.069.322.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.157.079.25.066.342-.039.092-.105.394-.459.499-.617.105-.158.21-.131.354-.079.144.053.918.433 1.076.512.157.079.262.118.302.184.039.066.039.381-.105.786z"/>
-                  </svg>
-                </div>
-                <span>WhatsApp Oficial: <strong>+595 985 440 004</strong> (Respuesta en minutos)</span>
-              </div>
-
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <span>Horario: Lunes a Viernes 08:00 - 18:00 hs | Sábados 08:30 - 13:00 hs</span>
-              </div>
+            <div class="q-bar-legend" aria-hidden="true">
+              <span><i class="q-bar-dot" style="background:#2a2622"></i>Valor origen</span>
+              <span><i class="q-bar-dot" style="background:#7a4a2c"></i>Flete $2,200</span>
+              <span><i class="q-bar-dot" style="background:#b7aa98"></i>Despacho 30%–50%</span>
             </div>
           </div>
 
-          <!-- Banner Directo de Acción -->
-          <div class="lg:col-span-6 glass-panel rounded-3xl p-8 border border-white/10 text-center space-y-4">
-            <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
-              <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.062-1.892-.475-1.564-.666-2.573-2.261-2.651-2.366-.079-.104-.633-.843-.633-1.609 0-.766.401-1.144.545-1.3.144-.156.315-.195.42-.195.105 0 .21.002.302.007.098.005.228-.037.357.272.131.314.446 1.088.485 1.167.039.079.066.171.013.276-.052.105-.079.171-.157.262-.079.092-.165.205-.236.276-.079.079-.161.165-.069.322.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.157.079.25.066.342-.039.092-.105.394-.459.499-.617.105-.158.21-.131.354-.079.144.053.918.433 1.076.512.157.079.262.118.302.184.039.066.039.381-.105.786z"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-white">¿Tienes un modelo en mente?</h3>
-            <p class="text-xs text-slate-300 max-w-sm mx-auto">
-              Envíanos el enlace de cualquier subasta de EE.UU. o Corea, o dinos qué modelo buscas. Te preparamos un presupuesto en menos de 2 horas.
-            </p>
-            <a 
-              href="https://wa.me/595985440004?text=Hola%20Solar%20Import,%20estoy%20buscando%20un%20veh%C3%ADculo%20espec%C3%ADfico%20y%20deseo%20asesoramiento%20personalizado." 
-              target="_blank" 
-              rel="noopener"
-              class="btn-whatsapp inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm shadow-xl"
-            >
-              <span>Escribir por WhatsApp Directo</span>
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER INSTITUCIONAL -->
-  <footer class="bg-slate-950 border-t border-white/10 text-slate-400 text-xs py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-        
-        <!-- Columna 1: Bio -->
-        <div class="space-y-3 md:col-span-1">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-400 p-0.5 shadow-md shadow-blue-500/20 overflow-hidden">
-              <div class="w-full h-full bg-slate-950 rounded-[9px] overflow-hidden flex items-center justify-center">
-                <img src="assets/logo.jpg" alt="Solar Import Logo" class="w-full h-full object-cover">
-              </div>
-            </div>
-            <span class="text-base font-extrabold text-white">SOLAR IMPORT</span>
-          </div>
-          <p class="leading-relaxed text-slate-400">
-            Especialistas en la importación directa de vehículos seleccionados y consignación transparente en Asunción, Paraguay.
-          </p>
-          <div class="text-[11px] text-slate-500">
-            Asunción, Paraguay
-          </div>
-        </div>
-
-        <!-- Columna 2: Enlaces Rápidos -->
-        <div>
-          <h4 class="text-sm font-bold text-white mb-3 uppercase tracking-wider">Navegación</h4>
-          <ul class="space-y-2">
-            <li><a href="#inicio" class="hover:text-cyan-400 transition-colors">Inicio</a></li>
-            <li><a href="#catalogo" class="hover:text-cyan-400 transition-colors">Catálogo de Vehículos</a></li>
-            <li><a href="#cotizador" class="hover:text-cyan-400 transition-colors">Cotizador de Importación</a></li>
-            <li><a href="#consignacion" class="hover:text-cyan-400 transition-colors">Consignar Vehículo</a></li>
-            <li><a href="#proceso" class="hover:text-cyan-400 transition-colors">Proceso de Importación</a></li>
-          </ul>
-        </div>
-
-        <!-- Columna 3: Rutas de Importación -->
-        <div>
-          <h4 class="text-sm font-bold text-white mb-3 uppercase tracking-wider">Rutas Activas</h4>
-          <ul class="space-y-2">
-            <li><span class="text-white font-medium">🇰🇷 Corea del Sur</span>: Porsche, Genesis, Chevrolet, Ford, BMW, Mercedes</li>
-            <li><span class="text-white font-medium">🇺🇸 Estados Unidos</span>: Ford, BMW, Mercedes-Benz, Toyota</li>
-          </ul>
-        </div>
-
-        <!-- Columna 4: Contacto Oficial -->
-        <div>
-          <h4 class="text-sm font-bold text-white mb-3 uppercase tracking-wider">Contacto Directo</h4>
-          <ul class="space-y-2.5">
-            <li class="flex items-center gap-2">
-              <span class="text-emerald-400 font-bold">WhatsApp:</span>
-              <a href="https://wa.me/595985440004" target="_blank" rel="noopener" class="text-white hover:underline">+595 985 440 004</a>
+          <ul class="rows">
+            <li>
+              <span class="rows__name">Valor del vehículo en origen</span>
+              <span class="rows__value" id="q-val-fob">$15,000&nbsp;USD</span>
             </li>
             <li>
-              <span class="block text-slate-500">Ubicación:</span>
-              <span class="text-white">Asunción, Paraguay</span>
+              <span class="rows__name">Envío marítimo fijo a Paraguay</span>
+              <span class="rows__value">$2,200&nbsp;USD</span>
             </li>
             <li>
-              <span class="block text-slate-500">Correo Electrónico:</span>
-              <a href="mailto:tiagosolis00@gmail.com" class="text-white hover:underline">tiagosolis00@gmail.com</a>
+              <span class="rows__name">Despacho, impuestos y gestión (30% a 50%)</span>
+              <span class="rows__value" id="q-val-tax">$4,500 a $7,500&nbsp;USD</span>
             </li>
           </ul>
-        </div>
 
-      </div>
+          <p class="t-small">Estimación orientativa sujeta a modelo, año, cilindrada y valoración aduanera de cada unidad en Paraguay.</p>
 
-      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-        <div>
-          © 2026 Solar Import. Todos los derechos reservados. Diseñado con estándares internacionales de alta gama.
-        </div>
-        <div class="flex gap-4">
-          <a href="#" class="hover:text-slate-300">Términos de Garantía</a>
-          <a href="#" class="hover:text-slate-300">Política de Privacidad</a>
-          <a href="#" class="hover:text-slate-300">Aduana & Normativa</a>
+          <div class="btn-row">
+            <a class="btn btn--primary" id="calc-wa" href="https://wa.me/595985440004" target="_blank" rel="noopener">Consultar vehículo por WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <!-- MODAL DE DETALLE DE VEHÍCULO (APPLE / EMIL KOWALSKI STANDARD: No scale 0) -->
-  <div id="vehicleModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalVehicleTitle">
-    <div id="vehicleModalContent" class="modal-container">
-      <!-- Se inyecta dinámicamente desde js/app.js -->
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Cotiza tu próximo vehículo en Paraguay</h2>
+        <p>Envíanos el segmento que buscas o un enlace de Corea del Sur o EE.&nbsp;UU. por WhatsApp.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#cotizador">Cotizar importación<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>SOLAR IMPORT</a>
+          <p class="footer__lede">Importación directa de vehículos en Asunción, Paraguay.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Modalidades</h3>
+          <ul>
+            <li><a href="#mod-certificados">Sin siniestros</a></li>
+            <li><a href="#mod-subastas">Subastas leves</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Vehículos</h3>
+          <ul>
+            <li><a href="#vehiculos">Segmentos</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Preguntas</h3>
+          <ul>
+            <li><a href="#preguntas">Dudas frecuentes</a></li>
+            <li><a href="#cotizador">Cotizador</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="https://wa.me/595985440004" target="_blank" rel="noopener">WhatsApp +595&nbsp;985&nbsp;440&nbsp;004</a></li>
+            <li><a href="privacy.html">Privacidad</a></li>
+            <li><a href="terms.html">Términos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Solar Import · Asunción, Paraguay</span>
+        <div class="socials"></div>
+      </div>
     </div>
   </div>
+</footer>
 
-  <!-- FLOATING WHATSAPP BUTTON (Apple Glass Pill Widget) -->
-  <a 
-    href="https://wa.me/595985440004?text=Hola%20Solar%20Import,%20deseo%20informaci%C3%B3n%20sobre%20sus%20veh%C3%ADculos%20en%20stock%20e%20importaci%C3%B3n." 
-    target="_blank" 
-    rel="noopener"
-    aria-label="Contactar por WhatsApp a Solar Import"
-    class="floating-whatsapp group"
-  >
-    <div class="whatsapp-pulse-dot"></div>
-    <svg class="w-5 h-5 text-emerald-400 fill-current" viewBox="0 0 24 24">
-      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.062-1.892-.475-1.564-.666-2.573-2.261-2.651-2.366-.079-.104-.633-.843-.633-1.609 0-.766.401-1.144.545-1.3.144-.156.315-.195.42-.195.105 0 .21.002.302.007.098.005.228-.037.357.272.131.314.446 1.088.485 1.167.039.079.066.171.013.276-.052.105-.079.171-.157.262-.079.092-.165.205-.236.276-.079.079-.161.165-.069.322.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.157.079.25.066.342-.039.092-.105.394-.459.499-.617.105-.158.21-.131.354-.079.144.053.918.433 1.076.512.157.079.262.118.302.184.039.066.039.381-.105.786z"/>
-    </svg>
-    <div class="flex flex-col text-left">
-      <span class="text-[10px] text-emerald-400 font-bold leading-none">En Línea</span>
-      <span class="text-xs font-bold text-white leading-tight">Asesor Automotriz</span>
-    </div>
-  </a>
+<nav class="actionbar" aria-label="Acción rápida">
+  <a class="btn btn--primary" href="#cotizador">Cotizar importación</a>
+</nav>
 
-  <!-- CONTENEDOR DE TOAST NOTIFICATIONS (Sonner Style) -->
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
-  <!-- Scripts -->
-  <script src="js/vehicles-data.js"></script>
-  <script src="js/app.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="js/quoter.js"></script>
 </body>
 </html>
