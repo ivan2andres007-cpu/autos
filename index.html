@@ -201,6 +201,33 @@
     opacity: 0.92;
   }
 </style>
+<style id="solar-logo-css">
+  .nav__logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    text-decoration: none !important;
+  }
+  .brand-text {
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    color: currentColor !important;
+  }
+  .brand-svg {
+    height: 34px !important;
+    width: auto !important;
+    max-width: 210px !important;
+    display: block !important;
+    object-fit: contain !important;
+  }
+  .brand-svg--footer {
+    height: 38px !important;
+    filter: brightness(0) invert(1);
+  }
+</style>
 </head>
 <body>
 <!-- type: service | site-kind: other
@@ -210,7 +237,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Saltar al contenido</a>
-    <a class="nav__logo" href="#top" aria-label="Solar Import"><img src="assets/logo.jpg" alt="Solar Import" width="133" height="24" fetchpriority="high"></a>
+    <a class="nav__logo" href="#top" aria-label="Solar Import"><img src="assets/logo-solar.svg" alt="" aria-hidden="true" class="brand-svg" fetchpriority="high"><span class="brand-text">SOLAR IMPORT</span></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="#modalidades">Modalidades <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -490,7 +517,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>SOLAR IMPORT</a>
+          <a class="nav__logo" href="#top"><img src="assets/logo-solar.svg" alt="" aria-hidden="true" class="brand-svg brand-svg--footer" loading="lazy"><span class="brand-text">SOLAR IMPORT</span></a>
           <p class="footer__lede">Importación directa de vehículos en Asunción, Paraguay.</p>
         </div>
         <div class="span-2 footer__col">
