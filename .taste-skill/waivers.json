@@ -1,7 +1,0 @@
-[
-  {
-    "check": "phone-number",
-    "target": "a#calc-wa",
-    "reason": "Client brief and PRODUCT.md explicitly require keeping direct WhatsApp contact +595 985 440 004"
-  }
-]

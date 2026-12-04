@@ -1,2 +1,7 @@
 
 .firebase/
+
+.agents/
+.taste-skill/
+.impeccable/
+node_modules/

@@ -6,6 +6,10 @@
     "ignore": [
       "firebase.json",
       "**/.*",
+      ".agents/**",
+      ".taste-skill/**",
+      ".impeccable/**",
+      ".firebase/**",
       "**/node_modules/**",
       "mustang negro/**",
       "camaro negro/**"
