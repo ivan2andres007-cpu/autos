@@ -1,0 +1,12 @@
+auto economico
+auto economico
+camioneta economica
+camioneta economica
+auto mediano
+auto mediano
+camioneta mediana
+camioneta mediana
+camioneta cara
+deportivo
+deportivo
+deportivo

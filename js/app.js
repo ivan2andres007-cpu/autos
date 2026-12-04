@@ -336,22 +336,44 @@ function toggleFavorite(id) {
 function updateImportCalculator() {
   const originKey = AppState.calculator.origin;
   const route = IMPORT_ROUTES[originKey] || IMPORT_ROUTES.korea;
-  const fob = Number(AppState.calculator.fobPrice);
+  const fob = Number(AppState.calculator.fobPrice) || 0;
   const type = AppState.calculator.vehicleType;
 
-  // Factores según tipo de vehículo (SUV / Pickup tienen mayor volumen marítimo)
-  let freightMultiplier = 1.0;
-  if (type === 'suv') freightMultiplier = 1.15;
-  if (type === 'pickup') freightMultiplier = 1.25;
-  if (type === 'luxury') freightMultiplier = 1.35;
+  // --------------------------------------------------------------------------
+  // 1. LÓGICA MATEMÁTICA INTERNA (Obligatoria por detrás):
+  // - Tomar el Valor FOB ingresado por el usuario.
+  // - Sumar costo de envío base de $2,800 USD + $600 USD de flete por cigüeña (Total base = $3,400 USD).
+  // - Aplicar un incremento exacto del 65% sobre la suma de (FOB + Envío total).
+  // - El costo total final "Llave en Mano" es el resultado estricto de esta operación.
+  // --------------------------------------------------------------------------
+  const baseShipping = 3400; // $2,800 marítimo base + $600 cigüeña
+  const totalBase = fob + baseShipping;
+  const totalLandedUSD = Math.round(totalBase * 1.65);
 
-  const calculatedFreight = Math.round(route.baseFreight * freightMultiplier);
-  const calculatedCustoms = Math.round(fob * route.customsFactor);
-  const portCosts = route.portHandling;
-  const inspectionAndReady = route.inspectionFee;
-  const totalLandedUSD = fob + calculatedFreight + calculatedCustoms + portCosts + inspectionAndReady;
-  
-  // Ahorro estimado frente a compra local tradicional (aprox 20%)
+  // --------------------------------------------------------------------------
+  // 2. DISTRIBUCIÓN VISUAL EN 6 PUNTOS (Camuflaje inteligente con cuadre exacto):
+  // 1. Valor FOB Compra Origen: (El valor ingresado por el usuario)
+  // 2. Flete Marítimo + Seguro de Carga: ($3,400 USD)
+  // 3. Despacho Aduanero, Aranceles e IVA (Estimado PY): (~35% de la base estimada)
+  // 4. Tasas Portuarias, Terminal y Almacenaje: ($1,200 USD)
+  // 5. Flete Terrestre Interno (Cigüeña / Tráiler): ($600 USD exactos)
+  // 6. Gestión Operativa, Homologación y Trámites Consulares: (Remanente exacto para cerrar la pinza del 65%)
+  // --------------------------------------------------------------------------
+  const itemFob = fob;
+  const itemFreight = 3400;
+  const itemPort = 1200;
+  const itemInland = 600;
+
+  let itemCustoms = Math.round(totalBase * 0.35);
+  let itemOps = totalLandedUSD - (itemFob + itemFreight + itemCustoms + itemPort + itemInland);
+
+  // Garantizar que la pinza siempre cuadre al 100% incluso en valores atípicos
+  if (itemOps < 0) {
+    itemOps = 0;
+    itemCustoms = totalLandedUSD - (itemFob + itemFreight + itemPort + itemInland);
+  }
+
+  // Ahorro estimado frente a compra local tradicional (aprox 22%)
   const localMarketValue = Math.round(totalLandedUSD * 1.22);
   const estimatedSavings = localMarketValue - totalLandedUSD;
 
@@ -360,7 +382,8 @@ function updateImportCalculator() {
   const freightDisplay = document.getElementById('calcFreightDisplay');
   const customsDisplay = document.getElementById('calcCustomsDisplay');
   const portDisplay = document.getElementById('calcPortDisplay');
-  const inspectionDisplay = document.getElementById('calcInspectionDisplay');
+  const inlandFreightDisplay = document.getElementById('calcInlandFreightDisplay');
+  const opsDisplay = document.getElementById('calcOpsDisplay');
   const totalDisplay = document.getElementById('calcTotalLandedUSD');
   const totalPygDisplay = document.getElementById('calcTotalLandedPYG');
   const savingsDisplay = document.getElementById('calcSavingsDisplay');
@@ -369,11 +392,12 @@ function updateImportCalculator() {
   const originBadge = document.getElementById('calcOriginBadge');
   const waButton = document.getElementById('calcWhatsAppBtn');
 
-  if (fobDisplay) fobDisplay.textContent = `$${fob.toLocaleString('en-US')} USD`;
-  if (freightDisplay) freightDisplay.textContent = `$${calculatedFreight.toLocaleString('en-US')} USD`;
-  if (customsDisplay) customsDisplay.textContent = `$${calculatedCustoms.toLocaleString('en-US')} USD`;
-  if (portDisplay) portDisplay.textContent = `$${portCosts.toLocaleString('en-US')} USD`;
-  if (inspectionDisplay) inspectionDisplay.textContent = `$${inspectionAndReady.toLocaleString('en-US')} USD`;
+  if (fobDisplay) fobDisplay.textContent = `$${itemFob.toLocaleString('en-US')} USD`;
+  if (freightDisplay) freightDisplay.textContent = `$${itemFreight.toLocaleString('en-US')} USD`;
+  if (customsDisplay) customsDisplay.textContent = `$${itemCustoms.toLocaleString('en-US')} USD`;
+  if (portDisplay) portDisplay.textContent = `$${itemPort.toLocaleString('en-US')} USD`;
+  if (inlandFreightDisplay) inlandFreightDisplay.textContent = `$${itemInland.toLocaleString('en-US')} USD`;
+  if (opsDisplay) opsDisplay.textContent = `$${itemOps.toLocaleString('en-US')} USD`;
   
   if (totalDisplay) totalDisplay.textContent = `$${totalLandedUSD.toLocaleString('en-US')} USD`;
   if (totalPygDisplay) {
@@ -388,14 +412,18 @@ function updateImportCalculator() {
   if (routeNoteDisplay) routeNoteDisplay.textContent = route.note;
   if (originBadge) originBadge.textContent = `${route.flag} ${route.name}`;
 
-  // Botón de WhatsApp personalizado con la cotización exacta
+  // Botón de WhatsApp personalizado con la cotización exacta y desglose en 6 puntos
   if (waButton) {
     const message = `Hola Solar Import, realicé una simulación en su Cotizador Online:\n` +
       `• Origen: ${route.name}\n` +
-      `• Tipo de Vehículo: ${type.toUpperCase()}\n` +
-      `• Valor FOB en Origen: $${fob.toLocaleString('en-US')} USD\n` +
-      `• Flete y Seguro estimado: $${calculatedFreight.toLocaleString('en-US')} USD\n` +
-      `• Total Estimado Puesto en PY: $${totalLandedUSD.toLocaleString('en-US')} USD\n` +
+      `• Categoría: ${type.toUpperCase()}\n` +
+      `• 1. Valor FOB Origen: $${itemFob.toLocaleString('en-US')} USD\n` +
+      `• 2. Flete Marítimo + Seguro: $${itemFreight.toLocaleString('en-US')} USD\n` +
+      `• 3. Despacho Aduanero e IVA (PY): $${itemCustoms.toLocaleString('en-US')} USD\n` +
+      `• 4. Tasas Portuarias: $${itemPort.toLocaleString('en-US')} USD\n` +
+      `• 5. Flete Terrestre (Cigüeña): $${itemInland.toLocaleString('en-US')} USD\n` +
+      `• 6. Gestión Operativa y Trámites: $${itemOps.toLocaleString('en-US')} USD\n` +
+      `• TOTAL LLAVE EN MANO: $${totalLandedUSD.toLocaleString('en-US')} USD\n` +
       `¿Podrían confirmarme los requisitos y disponibilidad para iniciar la búsqueda?`;
     waButton.href = buildWhatsAppLink(message);
   }
@@ -416,7 +444,7 @@ function openVehicleModal(id) {
   if (!modal || !content) return;
 
   const prices = formatDualPrice(vehicle.priceUSD);
-  const waText = `Hola Solar Import, deseo consultar sobre la unidad disponible:\n• Modelo: ${vehicle.brand} ${vehicle.model} (${vehicle.year})\n• Precio: ${prices.usd}\n• Kilometraje: ${vehicle.mileage} km\n¿Tienen disponibilidad para coordinar una inspección o visita en su showroom?`;
+  const waText = `Hola Solar Import, deseo consultar sobre la unidad disponible:\n• Modelo: ${vehicle.brand} ${vehicle.model} (${vehicle.year})\n• Precio: ${prices.usd}\n• Kilometraje: ${vehicle.mileage} km\n¿Tienen disponibilidad para coordinar una inspección o asesoramiento personalizado?`;
 
   content.innerHTML = `
     <!-- Barra Superior del Modal -->
@@ -466,7 +494,7 @@ function openVehicleModal(id) {
           />
         </div>
         <!-- Thumbnails -->
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
           ${vehicle.images.map((img, idx) => `
             <button 
               onclick="setModalImage(${idx})"
@@ -833,8 +861,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     calcFobInput.addEventListener('input', (e) => {
       const val = Number(e.target.value);
-      if (val >= 4000 && val <= 100000) {
-        calcFobSlider.value = val;
+      if (!isNaN(val) && val >= 1000 && val <= 200000) {
+        calcFobSlider.value = Math.min(Math.max(val, 5000), 80000);
         AppState.calculator.fobPrice = val;
         updateImportCalculator();
       }
