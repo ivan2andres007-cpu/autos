@@ -1,4 +1,5 @@
 const SHIPPING_USD = 2200;
+const MIN_FOB_USD = 2000;
 const MIN_RATE = 0.30;
 const MAX_RATE = 0.50;
 const FALLBACK_PYG_PER_USD = 6340;
@@ -103,6 +104,7 @@ function initQuoter() {
   const originEl = $('q-origin');
   const segmentEl = $('q-segment');
   const fobEl = $('q-fob');
+  const fobHintEl = $('q-fob-hint');
   const rangeUsdEl = $('q-range-usd');
   const rangePygEl = $('q-range-pyg-vals');
   const rateLabelEl = $('q-rate-label');
@@ -122,7 +124,17 @@ function initQuoter() {
 
     if (!originEl || !segmentEl || !fobEl || !rangeUsdEl) return;
 
-    const fob = parseDigits(fobEl.value);
+    const typedFob = parseDigits(fobEl.value);
+    const isBelowMin = typedFob > 0 && typedFob < MIN_FOB_USD;
+    const fob = Math.max(MIN_FOB_USD, typedFob);
+
+    if (fobHintEl) {
+      fobHintEl.textContent = isBelowMin
+        ? 'El m\u00ednimo en origen es $2,000\u00a0USD (se calcula sobre ese piso).'
+        : 'M\u00ednimo $2,000\u00a0USD en origen.';
+      fobHintEl.style.color = isBelowMin ? '#9a3412' : '';
+    }
+
     const taxMin = Math.round(fob * MIN_RATE);
     const taxMax = Math.round(fob * MAX_RATE);
     const minUSD = fob + SHIPPING_USD + taxMin;
@@ -137,7 +149,7 @@ function initQuoter() {
 
     if (barFob && barShip && barTax) {
       const gap = 4, usable = 480 - gap * 2;
-      const wFob = fob ? Math.max(8, Math.round((fob / maxUSD) * usable)) : 0;
+      const wFob = Math.max(8, Math.round((fob / maxUSD) * usable));
       const wShip = Math.max(8, Math.round((SHIPPING_USD / maxUSD) * usable));
       const wTax = Math.max(8, usable - wFob - wShip);
       barFob.setAttribute('x', '0');
@@ -162,20 +174,23 @@ function initQuoter() {
     }
   }
 
+  function normalizeFobInput() {
+    const v = Math.max(MIN_FOB_USD, parseDigits(fobEl.value));
+    fobEl.value = v.toLocaleString('en-US');
+    render();
+  }
+
   if (fobEl) {
     fobEl.addEventListener('input', render);
     fobEl.addEventListener('keyup', render);
-    fobEl.addEventListener('change', () => {
-      const v = parseDigits(fobEl.value);
-      fobEl.value = v ? v.toLocaleString('en-US') : '';
-      render();
-    });
+    fobEl.addEventListener('change', normalizeFobInput);
+    fobEl.addEventListener('blur', normalizeFobInput);
   }
   if (originEl) originEl.addEventListener('change', render);
   if (segmentEl) {
     segmentEl.addEventListener('change', () => {
       const preset = SEGMENT_DEFAULTS[segmentEl.value];
-      if (preset && fobEl) fobEl.value = preset.toLocaleString('en-US');
+      if (preset && fobEl) fobEl.value = Math.max(MIN_FOB_USD, preset).toLocaleString('en-US');
       render();
     });
   }
@@ -185,7 +200,7 @@ function initQuoter() {
       const key = link.getAttribute('data-pick-segment');
       if (key && SEGMENT_DEFAULTS[key] && segmentEl && fobEl) {
         segmentEl.value = key;
-        fobEl.value = SEGMENT_DEFAULTS[key].toLocaleString('en-US');
+        fobEl.value = Math.max(MIN_FOB_USD, SEGMENT_DEFAULTS[key]).toLocaleString('en-US');
         render();
       }
     });
