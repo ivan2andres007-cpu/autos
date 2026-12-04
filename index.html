@@ -228,6 +228,228 @@
     filter: brightness(0) invert(1);
   }
 </style>
+<style id="solar-units-css">
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 900px) {
+    .units-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .unit-card {
+    background: var(--surface, #f2eee8);
+    border: 1px solid var(--line, rgba(31, 27, 24, 0.14));
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .unit-gallery__stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #ffffff;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line, rgba(31, 27, 24, 0.12));
+  }
+  .unit-gallery__stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .unit-gallery__nav {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    gap: 0.35rem;
+  }
+  .unit-gallery__btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    border: 1px solid rgba(31, 27, 24, 0.2);
+    background: rgba(250, 248, 245, 0.94);
+    color: #1f1b18;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .unit-gallery__btn:hover {
+    background: #1f1b18;
+    color: #faf8f5;
+  }
+  .unit-thumbs {
+    display: flex;
+    gap: 0.45rem;
+    padding: 0.75rem 1.25rem;
+    overflow-x: auto;
+    background: var(--bg, #faf8f5);
+    border-bottom: 1px solid var(--line, rgba(31, 27, 24, 0.12));
+  }
+  .unit-thumb {
+    flex: 0 0 60px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: pointer;
+    opacity: 0.65;
+  }
+  .unit-thumb.is-active,
+  .unit-thumb:hover {
+    opacity: 1;
+    border-color: #1f1b18;
+  }
+  .unit-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .unit-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    flex: 1;
+  }
+  .unit-meta-top {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+    margin: 0 0 0.35rem 0;
+  }
+  .unit-title {
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .unit-price-box {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line, rgba(31, 27, 24, 0.14));
+  }
+  .unit-price-usd {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+  }
+  .unit-price-pyg {
+    font-size: 0.88rem;
+    opacity: 0.78;
+    margin: 0.2rem 0 0 0;
+  }
+  .unit-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line, rgba(31, 27, 24, 0.14));
+    border-bottom: 1px solid var(--line, rgba(31, 27, 24, 0.14));
+    margin: 0;
+  }
+  .unit-spec dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.68;
+  }
+  .unit-spec dd {
+    margin: 0.15rem 0 0 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit-equip {
+    font-size: 0.9rem;
+  }
+  .unit-equip summary {
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+  }
+  .unit-equip ul {
+    margin: 0.75rem 0 0 0;
+    padding-left: 1.15rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    opacity: 0.88;
+  }
+  @media (max-width: 540px) {
+    .unit-equip ul {
+      grid-template-columns: 1fr;
+    }
+  }
+  .unit-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+    background: #1f1b18;
+    color: #faf8f5;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+  }
+  .unit-cta:hover {
+    opacity: 0.92;
+  }
+</style>
+<style id="solar-catalogo-fix">
+  main > section#catalogo.section {
+    display: block !important;
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-block: clamp(4rem, 7vw, 6.5rem) !important;
+    margin: 0 !important;
+    background: var(--bg, #faf8f5) !important;
+    z-index: 2 !important;
+  }
+  main > section#proceso.section {
+    position: relative !important;
+    clear: both !important;
+    margin-top: 0 !important;
+    z-index: 1 !important;
+  }
+</style>
+<style id="solar-gallery-fix">
+  .unit-gallery__nav, .unit-gallery__btn, .unit-thumbs, .unit-thumb {
+    position: relative;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+  }
+  .unit-gallery__nav {
+    position: absolute !important;
+  }
+</style>
+<style id="solar-scrollbar-hide">
+  .unit-thumbs {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  .unit-thumbs::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+</style>
 </head>
 <body>
 <!-- type: service | site-kind: other
@@ -257,6 +479,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#vehiculos">Vehículos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#catalogo">Catálogo</a></div>
       <div class="nav__item"><a class="nav__link" href="#proceso">Proceso</a></div>
       <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
       <div class="nav__item"><a class="nav__link" href="#cotizador">Cotizador</a></div>
@@ -355,6 +578,133 @@
           <p>SUVs ejecutivas y coupés deportivos sobre pedido desde Corea del Sur y Estados Unidos.</p>
           <!-- FOTO CLIENTE 05 (16:10): reemplazar por foto real de SUV de gama alta o deportivo -->
           <div class="panel"><a class="m-zoom" href="#cotizador" data-pick-segment="deportivo" tabindex="-1" aria-hidden="true"><img class="frame__img" src="assets/img/photo-f113300686-960.jpg" srcset="assets/img/photo-f113300686-500.jpg 500w, assets/img/photo-f113300686-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 33vw" width="960" height="455" alt="Coupé deportivo blanco estacionado frente a fachada gris clara" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIDADES DISPONIBLES SOBRE PEDIDO (FICHAS REALES COREA DEL SUR) -->
+  <section class="section" id="catalogo" aria-labelledby="catalogo-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label muted">Catálogo · Corea del Sur</p>
+        <h2 id="catalogo-h">Catálogo de vehículos sobre pedido</h2>
+        <p>Unidades seleccionadas con historial verificado, galería real en origen y precio estimado llave en mano puesto en Paraguay.</p>
+      </div>
+
+      <div class="units-grid">
+        <!-- UNIDAD 1: FORD MUSTANG GT COUPE -->
+        <article class="unit-card" data-gallery>
+          <div class="unit-gallery__stage">
+            <img src="assets/img/mustang-03.jpg" alt="Ford Mustang GT Coupe 2019 negro vista frontal" loading="lazy">
+            <div class="unit-gallery__nav">
+              <button type="button" class="unit-gallery__btn" data-prev aria-label="Foto anterior">&#8592;</button>
+              <button type="button" class="unit-gallery__btn" data-next aria-label="Foto siguiente">&#8594;</button>
+            </div>
+          </div>
+          <div class="unit-thumbs" aria-label="Galería Ford Mustang GT">
+            <button type="button" class="unit-thumb is-active" data-src="assets/img/mustang-03.jpg"><img src="assets/img/mustang-03.jpg" alt="Mustang vista frontal" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-01.jpg"><img src="assets/img/mustang-01.jpg" alt="Mustang vista trasera" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-02.jpg"><img src="assets/img/mustang-02.jpg" alt="Mustang foto 3" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-04.jpg"><img src="assets/img/mustang-04.jpg" alt="Mustang motor" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-05.jpg"><img src="assets/img/mustang-05.jpg" alt="Mustang tablero" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-06.jpg"><img src="assets/img/mustang-06.jpg" alt="Mustang consola" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-07.jpg"><img src="assets/img/mustang-07.jpg" alt="Mustang asientos" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-08.jpg"><img src="assets/img/mustang-08.jpg" alt="Mustang volante" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-09.jpg"><img src="assets/img/mustang-09.jpg" alt="Mustang llanta" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-10.jpg"><img src="assets/img/mustang-10.jpg" alt="Mustang faro" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/mustang-11.jpg"><img src="assets/img/mustang-11.jpg" alt="Mustang trasera" loading="lazy"></button>
+          </div>
+          <div class="unit-body">
+            <div>
+              <p class="unit-meta-top">Sobre pedido · Corea del Sur · Sin accidentes</p>
+              <h3 class="unit-title">Ford Mustang GT Coupe 5.0 V8</h3>
+            </div>
+            <div class="unit-price-box">
+              <p class="unit-price-usd">$38,800&nbsp;USD</p>
+              <p class="unit-price-pyg">Contado llave en mano · Aprox. Gs.&nbsp;304.580.000</p>
+            </div>
+            <dl class="unit-specs">
+              <div class="unit-spec"><dt>Año / Estilo</dt><dd>2019 (19/09)</dd></div>
+              <div class="unit-spec"><dt>Kilometraje</dt><dd>109.316 km</dd></div>
+              <div class="unit-spec"><dt>Motor y Potencia</dt><dd>5.0L Ti-VCT V8 · 460 CV</dd></div>
+              <div class="unit-spec"><dt>Transmisión</dt><dd>Automática 10 vel. · RWD</dd></div>
+              <div class="unit-spec"><dt>Combustible</dt><dd>Gasolina</dd></div>
+              <div class="unit-spec"><dt>Historial</dt><dd>Ausencia de accidentes</dd></div>
+            </dl>
+            <details class="unit-equip">
+              <summary>Ver equipamiento y tecnología</summary>
+              <ul>
+                <li>Faros delanteros LED</li>
+                <li>Sensores de estacionamiento</li>
+                <li>Cámara de retroceso</li>
+                <li>Aire acondicionado automático</li>
+                <li>Llave inteligente</li>
+                <li>Sistema de navegación</li>
+                <li>Asientos calefaccionados</li>
+                <li>Asientos ventilados</li>
+                <li>Tapizado en cuero</li>
+              </ul>
+            </details>
+            <a class="unit-cta" href="https://wa.me/595985440004?text=Hola%20Solar%20Import%2C%20me%20interesa%20el%20Ford%20Mustang%20GT%20Coupe%202019%20(5.0%20V8%20-%20%2438%2C800%20USD%20llave%20en%20mano)%20sobre%20pedido%20desde%20Corea%20del%20Sur." target="_blank" rel="noopener">Consultar Mustang GT por WhatsApp</a>
+          </div>
+        </article>
+
+        <!-- UNIDAD 2: CHEVROLET CAMARO SS -->
+        <article class="unit-card" data-gallery>
+          <div class="unit-gallery__stage">
+            <img src="assets/img/camaro-01.jpg" alt="Chevrolet Camaro SS 6.2 V8 2017 negro vista exterior" loading="lazy">
+            <div class="unit-gallery__nav">
+              <button type="button" class="unit-gallery__btn" data-prev aria-label="Foto anterior">&#8592;</button>
+              <button type="button" class="unit-gallery__btn" data-next aria-label="Foto siguiente">&#8594;</button>
+            </div>
+          </div>
+          <div class="unit-thumbs" aria-label="Galería Chevrolet Camaro SS">
+            <button type="button" class="unit-thumb is-active" data-src="assets/img/camaro-01.jpg"><img src="assets/img/camaro-01.jpg" alt="Camaro foto 1" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-02.jpg"><img src="assets/img/camaro-02.jpg" alt="Camaro foto 2" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-03.jpg"><img src="assets/img/camaro-03.jpg" alt="Camaro motor" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-04.jpg"><img src="assets/img/camaro-04.jpg" alt="Camaro tablero" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-05.jpg"><img src="assets/img/camaro-05.jpg" alt="Camaro consola" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-06.jpg"><img src="assets/img/camaro-06.jpg" alt="Camaro volante" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-07.jpg"><img src="assets/img/camaro-07.jpg" alt="Camaro interior" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-08.webp"><img src="assets/img/camaro-08.webp" alt="Camaro llanta" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-09.jpg"><img src="assets/img/camaro-09.jpg" alt="Camaro faro" loading="lazy"></button>
+            <button type="button" class="unit-thumb" data-src="assets/img/camaro-10.jpg"><img src="assets/img/camaro-10.jpg" alt="Camaro trasera" loading="lazy"></button>
+          </div>
+          <div class="unit-body">
+            <div>
+              <p class="unit-meta-top">Sobre pedido · Corea del Sur · Negro / Cuero negro</p>
+              <h3 class="unit-title">Chevrolet Camaro SS 6.2 V8</h3>
+            </div>
+            <div class="unit-price-box">
+              <p class="unit-price-usd">$36,500&nbsp;USD</p>
+              <p class="unit-price-pyg">Contado llave en mano · Aprox. Gs.&nbsp;286.525.000</p>
+            </div>
+            <dl class="unit-specs">
+              <div class="unit-spec"><dt>Año / Modelo</dt><dd>2017 (Type 16/12)</dd></div>
+              <div class="unit-spec"><dt>Kilometraje</dt><dd>89.686 km</dd></div>
+              <div class="unit-spec"><dt>Motor y Potencia</dt><dd>6.2L V8 · 455 HP</dd></div>
+              <div class="unit-spec"><dt>Tracción</dt><dd>Tracción trasera (RWD)</dd></div>
+              <div class="unit-spec"><dt>Combustible</dt><dd>Gasolina</dd></div>
+              <div class="unit-spec"><dt>Color / Interior</dt><dd>Negro · Cuero negro</dd></div>
+            </dl>
+            <details class="unit-equip">
+              <summary>Ver equipamiento y tecnología</summary>
+              <ul>
+                <li>Techo corredizo</li>
+                <li>Faros delanteros HID</li>
+                <li>Sensores de estacionamiento</li>
+                <li>Cámara trasera</li>
+                <li>Aire acondicionado automático</li>
+                <li>Llave inteligente</li>
+                <li>Navegación integrada</li>
+                <li>Asientos calefaccionados</li>
+                <li>Asiento ventilado</li>
+                <li>Asientos en cuero</li>
+              </ul>
+            </details>
+            <a class="unit-cta" href="https://wa.me/595985440004?text=Hola%20Solar%20Import%2C%20me%20interesa%20el%20Chevrolet%20Camaro%20SS%206.2%20V8%202017%20(%2436%2C500%20USD%20llave%20en%20mano)%20sobre%20pedido%20desde%20Corea%20del%20Sur." target="_blank" rel="noopener">Consultar Camaro SS por WhatsApp</a>
+          </div>
         </article>
       </div>
     </div>
@@ -531,6 +881,7 @@
           <h3>Vehículos</h3>
           <ul>
             <li><a href="#vehiculos">Segmentos</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
             <li><a href="#proceso">Proceso</a></li>
           </ul>
         </div>
@@ -566,5 +917,35 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script src="js/quoter.js"></script>
+<script id="solar-gallery-js">
+document.addEventListener('click', (e) => {
+  const thumb = e.target.closest('.unit-thumb');
+  const prevBtn = e.target.closest('[data-prev]');
+  const nextBtn = e.target.closest('[data-next]');
+  if (!thumb && !prevBtn && !nextBtn) return;
+
+  const card = e.target.closest('[data-gallery]');
+  if (!card) return;
+  const mainImg = card.querySelector('.unit-gallery__stage img');
+  const thumbs = Array.from(card.querySelectorAll('.unit-thumb'));
+  if (!mainImg || !thumbs.length) return;
+
+  let idx = thumbs.findIndex((t) => t.classList.contains('is-active'));
+  if (idx < 0) idx = 0;
+
+  if (thumb) {
+    idx = thumbs.indexOf(thumb);
+  } else if (prevBtn) {
+    idx = (idx - 1 + thumbs.length) % thumbs.length;
+  } else if (nextBtn) {
+    idx = (idx + 1) % thumbs.length;
+  }
+
+  const src = thumbs[idx]?.getAttribute('data-src');
+  if (src) mainImg.src = src;
+  thumbs.forEach((t, k) => t.classList.toggle('is-active', k === idx));
+  thumbs[idx]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+});
+</script>
 </body>
 </html>
