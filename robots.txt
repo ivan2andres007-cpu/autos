@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solar-import-py.web.app/sitemap.xml

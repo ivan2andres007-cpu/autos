@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Solar Import: importación de vehículos en Paraguay</title>
-<meta name="description" content="Importación directa de vehículos desde Corea del Sur y Estados Unidos a Paraguay, con flete marítimo fijo de $2,200 USD y entrega llave en mano en Asunción.">
+<title>Solar Import | Importación de Vehículos en Paraguay desde Corea y EE. UU.</title>
+<meta name="description" content="Importadora de vehículos en Paraguay sobre pedido desde Corea del Sur y Estados Unidos. Autos, SUVs, camionetas y deportivos certificados o de subasta con envío marítimo fijo desde $2,200 USD hasta Asunción.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Solar Import: importación de vehículos en Paraguay">
-<meta property="og:description" content="Unidades certificadas sin siniestros y subastas con daños leves desde Corea del Sur y EE.UU., entregadas en Asunción.">
+<meta property="og:locale" content="es_PY">
+<meta property="og:url" content="https://solar-import-py.web.app/">
+<meta property="og:title" content="Solar Import | Importación de Vehículos en Paraguay desde Corea y EE. UU.">
+<meta property="og:description" content="Importadora de vehículos en Paraguay sobre pedido desde Corea del Sur y Estados Unidos. Autos, SUVs, camionetas y deportivos certificados o de subasta con envío marítimo fijo desde $2,200 USD hasta Asunción.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f7f3ec">
-<!-- <link rel="canonical" href="https://[dominio-solar-import]/"> -->
+<link rel="canonical" href="https://solar-import-py.web.app/">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 
@@ -450,6 +452,203 @@
     height: 0 !important;
   }
 </style>
+<style id="solar-faq-style">
+  #faq .solar-faq-list {
+    display: grid;
+    border-top: 1px solid var(--line-strong);
+  }
+  #faq .solar-faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+  #faq .solar-faq-item > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    cursor: pointer;
+    font: 500 var(--t-body)/1.4 var(--font-display);
+    color: var(--ink);
+    transition: color 0.2s ease;
+  }
+  #faq .solar-faq-item > summary::-webkit-details-marker {
+    display: none;
+  }
+  #faq .solar-faq-item > summary:hover {
+    color: var(--p-accent);
+  }
+  #faq .solar-faq-item > summary:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 4px;
+    border-radius: var(--r-sm);
+  }
+  #faq .solar-faq-item > summary::after {
+    content: "";
+    inline-size: 10px;
+    block-size: 10px;
+    flex-shrink: 0;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -3px;
+  }
+  #faq .solar-faq-item[open] > summary::after {
+    transform: rotate(-135deg);
+    margin-top: 3px;
+  }
+  #faq .solar-faq-answer {
+    padding-bottom: var(--s-4);
+    color: var(--muted);
+    font: 400 var(--t-body)/1.6 var(--font-text);
+    max-width: 60ch;
+  }
+  #faq .solar-faq-answer p {
+    margin: 0;
+  }
+  #faq .solar-faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  #faq .solar-faq-item:not([open])::details-content {
+    block-size: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #faq .solar-faq-item > summary::after {
+      transition: transform 0.22s ease;
+    }
+    #faq .solar-faq-item::details-content {
+      transition: block-size, content-visibility;
+      transition-duration: 0.28s;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+</style>
+<style id="solar-entregados-style">
+  main > section#empresa.section,
+  main > section#entregados.section {
+    display: block !important;
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-block: clamp(4rem, 7vw, 6.5rem) !important;
+  }
+  #entregados .solar-entregados-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--gutter, 24px);
+  }
+  #entregados .solar-entrega-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  #entregados .solar-entrega-media {
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  #entregados .solar-entrega-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #entregados .solar-entrega-body {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-4) var(--s-5);
+    align-content: start;
+  }
+  #entregados .solar-entrega-tag {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    font: 500 var(--t-label)/1.3 var(--font-text);
+    letter-spacing: 0.02em;
+    color: var(--p-accent);
+  }
+  #entregados .solar-entrega-caption {
+    margin: 0;
+    font: 400 var(--t-body)/1.5 var(--font-text);
+    color: var(--ink);
+  }
+</style>
+<script type="application/ld+json" id="solar-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoDealer",
+  "name": "Solar Import",
+  "alternateName": "Solar Import Paraguay",
+  "description": "Importadora de vehículos en Paraguay sobre pedido desde Corea del Sur y Estados Unidos: autos, SUVs, camionetas y deportivos certificados o de subasta con envío marítimo fijo.",
+  "url": "https://solar-import-py.web.app/",
+  "telephone": "+595985440004",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Paraguay"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Asunción",
+    "addressCountry": "PY"
+  }
+}
+</script>
+<script type="application/ld+json" id="solar-faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo funciona la importación de vehículos sobre pedido con Solar Import?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trabajamos en dos modalidades desde Corea del Sur y Estados Unidos: unidades certificadas sin siniestros y vehículos de subasta con daños leves. Buscamos la unidad según tu presupuesto, verificamos su historial y gestionamos toda la compra y logística hasta Paraguay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta el envío marítimo y qué incluye?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Contamos con envío marítimo fijo desde $2,200 USD hasta puerto en Paraguay, cubriendo el traslado internacional, embarque y seguimiento documentado de la unidad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tiempo tarda en llegar el vehículo a Paraguay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El tiempo estimado de tránsito desde el embarque en Corea del Sur o Estados Unidos hasta su arribo a puerto en Paraguay es de 45 a 65 días, dependiendo de la naviera y el puerto de origen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se calculan el despacho aduanero y los impuestos en Paraguay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antes de ofertar o cerrar la compra te entregamos una cotización detallada con el valor del vehículo, flete marítimo, despacho aduanero y tributos vigentes en Paraguay según año, origen y cilindrada, sin costos ocultos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué verificación tiene el estado mecánico y estético antes de comprar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada vehículo pasa por una revisión previa de historial, kilometraje real y reporte audiovisual detallado (fotos y videos de motor, interior, chasis y carrocería) para que apruebes la unidad antes de transferir."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <!-- type: service | site-kind: other
@@ -851,6 +1050,112 @@
             <a class="btn btn--primary" id="calc-wa" href="https://wa.me/595985440004" target="_blank" rel="noopener">Consultar vehículo por WhatsApp</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE SOLAR IMPORT -->
+  <section class="section" id="empresa" aria-labelledby="empresa-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <p class="t-label muted">Sobre Solar Import</p>
+          <h2 id="empresa-h">Importación directa sobre pedido. <span class="muted">Respaldo real hasta Asunción y todo Paraguay.</span></h2>
+          <p>Importamos vehículos directamente desde Corea del Sur y Estados Unidos hacia Asunción y todo Paraguay, con transparencia total de costos antes de ofertar, verificación mecánica y audiovisual previa al embarque, envío marítimo fijo desde $2,200&nbsp;USD y acompañamiento integral en el despacho aduanero hasta la entrega.</p>
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <ul class="rows">
+          <li>
+            <span class="rows__name">Compra Directa en Origen</span>
+            <p>Búsqueda y adquisición sobre pedido en Corea del Sur y Estados Unidos con desglose completo de costos antes de ofertar.</p>
+            <span class="rows__value">Corea y EE.&nbsp;UU.</span>
+          </li>
+          <li>
+            <span class="rows__name">Inspección Documentada</span>
+            <p>Verificación mecánica, de historial y reporte audiovisual detallado previo al embarque para tu aprobación.</p>
+            <span class="rows__value">Pre-embarque</span>
+          </li>
+          <li>
+            <span class="rows__name">Entrega Llave en Mano en Paraguay</span>
+            <p>Envío marítimo fijo desde $2,200&nbsp;USD y acompañamiento integral en el despacho aduanero hasta la entrega final.</p>
+            <span class="rows__value">Todo Paraguay</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIAL DE AUTOS ENTREGADOS -->
+  <section class="section" id="entregados" aria-labelledby="entregados-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label muted">Historial real</p>
+        <h2 id="entregados-h">Historial de autos entregados. <span class="muted">Unidades importadas sobre pedido en Paraguay.</span></h2>
+      </div>
+      <div class="solar-entregados-grid">
+        <article class="solar-entrega-card">
+          <div class="solar-entrega-media">
+            <img src="assets/img/entregados/entrega-01.webp" width="576" height="1024" alt="Mercedes-AMG A 45 S blanco con lazo rojo entregado en Asunción, Paraguay" loading="lazy" decoding="async" style="object-position: 50% 62%;">
+          </div>
+          <div class="solar-entrega-body">
+            <span class="solar-entrega-tag">Entregado en Paraguay</span>
+            <p class="solar-entrega-caption">Mercedes-AMG A 45 S blanco — entrega llave en mano en Asunción.</p>
+          </div>
+        </article>
+        <article class="solar-entrega-card">
+          <div class="solar-entrega-media">
+            <img src="assets/img/entregados/entrega-02.webp" width="900" height="599" alt="Porsche 718 Boxster S gris y Porsche 981 Boxster S celeste entregados al mismo cliente en Asunción, Paraguay" loading="lazy" decoding="async" style="object-position: 50% 58%;">
+          </div>
+          <div class="solar-entrega-body">
+            <span class="solar-entrega-tag">Entregado en Paraguay</span>
+            <p class="solar-entrega-caption">Porsche 718 Boxster S y Porsche 981 Boxster S — ambos entregados al mismo cliente en Asunción.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="faq-h">Preguntas frecuentes</h2>
+          <p>Respuestas claras sobre modalidades, envío marítimo, plazos, despacho aduanero e inspección previa en Paraguay.</p>
+        </div>
+      </div>
+      <div class="span-6 start-7 solar-faq-list">
+        <details class="solar-faq-item">
+          <summary>¿Cómo funciona la importación de vehículos sobre pedido con Solar Import?</summary>
+          <div class="solar-faq-answer">
+            <p>Trabajamos en dos modalidades desde Corea del Sur y Estados Unidos: unidades certificadas sin siniestros y vehículos de subasta con daños leves. Buscamos la unidad según tu presupuesto, verificamos su historial y gestionamos toda la compra y logística hasta Paraguay.</p>
+          </div>
+        </details>
+        <details class="solar-faq-item">
+          <summary>¿Cuánto cuesta el envío marítimo y qué incluye?</summary>
+          <div class="solar-faq-answer">
+            <p>Contamos con envío marítimo fijo desde $2,200 USD hasta puerto en Paraguay, cubriendo el traslado internacional, embarque y seguimiento documentado de la unidad.</p>
+          </div>
+        </details>
+        <details class="solar-faq-item">
+          <summary>¿Cuánto tiempo tarda en llegar el vehículo a Paraguay?</summary>
+          <div class="solar-faq-answer">
+            <p>El tiempo estimado de tránsito desde el embarque en Corea del Sur o Estados Unidos hasta su arribo a puerto en Paraguay es de 45 a 65 días, dependiendo de la naviera y el puerto de origen.</p>
+          </div>
+        </details>
+        <details class="solar-faq-item">
+          <summary>¿Cómo se calculan el despacho aduanero y los impuestos en Paraguay?</summary>
+          <div class="solar-faq-answer">
+            <p>Antes de ofertar o cerrar la compra te entregamos una cotización detallada con el valor del vehículo, flete marítimo, despacho aduanero y tributos vigentes en Paraguay según año, origen y cilindrada, sin costos ocultos.</p>
+          </div>
+        </details>
+        <details class="solar-faq-item">
+          <summary>¿Qué verificación tiene el estado mecánico y estético antes de comprar?</summary>
+          <div class="solar-faq-answer">
+            <p>Cada vehículo pasa por una revisión previa de historial, kilometraje real y reporte audiovisual detallado (fotos y videos de motor, interior, chasis y carrocería) para que apruebes la unidad antes de transferir.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
