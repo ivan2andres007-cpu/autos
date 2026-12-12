@@ -527,8 +527,10 @@
   }
 </style>
 <style id="solar-entregados-style">
+  main > section#cotizador.section,
   main > section#empresa.section,
-  main > section#entregados.section {
+  main > section#entregados.section,
+  main > section#faq.section {
     display: block !important;
     position: relative !important;
     height: auto !important;
@@ -645,6 +647,38 @@
         "@type": "Answer",
         "text": "Cada vehículo pasa por una revisión previa de historial, kilometraje real y reporte audiovisual detallado (fotos y videos de motor, interior, chasis y carrocería) para que apruebes la unidad antes de transferir."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué cambia entre vehículos sin siniestros y subasta leve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las unidades certificadas provienen de concesionarios con historial limpio en Encar o Carfax. Los autos de subasta presentan daños leves de estética o chapa sin daño estructural, permitiendo mayor ahorro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué el cotizador muestra un rango del 30% al 50%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los tributos aduaneros y gastos operativos en Paraguay varían según año, cilindrada y aforo fiscal. Sumar $2,200 USD de flete más entre 30% y 50% ofrece una referencia realista."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo enviar el enlace de un auto visto en subasta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Envíanos por WhatsApp el enlace o lote de Encar, Copart o IAAI y revisamos estado, historial y presupuesto estimado puesto en Asunción antes de ofertar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué tipos de vehículos importan sobre pedido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trabajamos en seis segmentos: autos económicos, camionetas económicas, sedanes medianos, pickups medianas 4x4, SUVs de gama alta y deportivos desde Corea del Sur y EE. UU."
+      }
     }
   ]
 }
@@ -679,9 +713,11 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#vehiculos">Vehículos</a></div>
       <div class="nav__item"><a class="nav__link" href="#catalogo">Catálogo</a></div>
-      <div class="nav__item"><a class="nav__link" href="#proceso">Proceso</a></div>
-      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
       <div class="nav__item"><a class="nav__link" href="#cotizador">Cotizador</a></div>
+      <div class="nav__item"><a class="nav__link" href="#proceso">Proceso</a></div>
+      <div class="nav__item"><a class="nav__link" href="#empresa">Nosotros</a></div>
+      <div class="nav__item"><a class="nav__link" href="#entregados">Entregados</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Preguntas</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#cotizador">Cotizar importación</a>
@@ -909,67 +945,6 @@
     </div>
   </section>
 
-  <!-- PANTALLAS 4 Y 5: PROCESO EN 3 ETAPAS (MOMENTO PINNED-CHAPTERS) -->
-  <section class="section" id="proceso" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="proceso-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="proceso-h">Proceso de importación en 3 etapas</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>1. Selección e informe en origen</h3>
-            <p>Revisamos unidades sin siniestros en Encar o Carfax y subastas con daños leves en Copart o IAAI. Recibes fotos e historial antes de comprar.</p>
-            <!-- FOTO CLIENTE 06 (16:10): reemplazar por foto de verificación e interior de vehículo -->
-            <figure class="mo-pc__visual"><img src="assets/img/photo-f168159422-960.webp" srcset="assets/img/photo-f168159422-500.webp 500w, assets/img/photo-f168159422-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="688" alt="Interior y volante de vehículo inspeccionado en luz clara" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>2. Embarque marítimo de $2,200&nbsp;USD</h3>
-            <p>Coordinamos el pago en origen, el traslado al puerto de salida y el flete marítimo fijo en contenedor desde Corea del Sur o Estados Unidos.</p>
-            <!-- FOTO CLIENTE 07 (16:10): reemplazar por foto de consolidación en puerto de embarque -->
-            <figure class="mo-pc__visual"><img src="assets/img/photo-f30084630-960.webp" srcset="assets/img/photo-f30084630-500.webp 500w, assets/img/photo-f30084630-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="640" alt="Grúas pórtico y contenedores en terminal portuaria" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>3. Despacho y entrega en Asunción</h3>
-            <p>Gestionamos aduana, tributos y gastos operativos en Paraguay (estimados entre 30% y 50% del valor en origen) hasta entregarte las llaves.</p>
-            <!-- FOTO CLIENTE 08 (16:10): reemplazar por foto de arribo o entrega llave en mano en Paraguay -->
-            <figure class="mo-pc__visual"><img src="assets/img/photo-f170706793-960.webp" srcset="assets/img/photo-f170706793-500.webp 500w, assets/img/photo-f170706793-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="545" alt="Buque portacontenedores junto a grúa de descarga en terminal marítima" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
-    </div>
-  </section>
-
-  <!-- PANTALLA 6: PREGUNTAS FRECUENTES ABIERTAS -->
-  <section class="section" id="preguntas" aria-label="Preguntas frecuentes FAQ">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="preguntas-h">Preguntas frecuentes sobre importación</h2>
-          <p>Criterios de compra en Corea del Sur y Estados Unidos, costos aduaneros y trato directo en Paraguay.</p>
-        </div>
-        <p><a class="link" href="#cotizador">Ir al cotizador por rangos</a></p>
-      </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item">
-          <h3>¿Qué cambia entre vehículos sin siniestros y subasta leve?</h3>
-          <p>Las unidades certificadas provienen de concesionarios con historial limpio en Encar o Carfax. Los autos de subasta presentan daños leves de estética o chapa sin daño estructural, permitiendo mayor ahorro.</p>
-        </div>
-        <div class="faq__item">
-          <h3>¿Por qué el cotizador muestra un rango del 30% al 50%?</h3>
-          <p>Los tributos aduaneros y gastos operativos en Paraguay varían según año, cilindrada y aforo fiscal. Sumar $2,200&nbsp;USD de flete más entre 30% y 50% ofrece una referencia realista.</p>
-        </div>
-        <div class="faq__item">
-          <h3>¿Puedo enviar el enlace de un auto visto en subasta?</h3>
-          <p>Sí. Envíanos por WhatsApp el enlace o lote de Encar, Copart o IAAI y revisamos estado, historial y presupuesto estimado puesto en Asunción antes de ofertar.</p>
-        </div>
-        <div class="faq__item">
-          <h3>¿Qué tipos de vehículos importan sobre pedido?</h3>
-          <p>Trabajamos en seis segmentos: autos económicos, camionetas económicas, sedanes medianos, pickups medianas 4x4, SUVs de gama alta y deportivos desde Corea del Sur y EE.&nbsp;UU.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- PANTALLA 7: COTIZADOR DE IMPORTACIÓN POR RANGOS -->
   <section class="section" id="cotizador" aria-label="Cotizador de precios pricing">
     <div class="wrap grid grid--top">
@@ -1054,6 +1029,36 @@
     </div>
   </section>
 
+  <!-- PANTALLAS 4 Y 5: PROCESO EN 3 ETAPAS (MOMENTO PINNED-CHAPTERS) -->
+  <section class="section" id="proceso" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="proceso-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="proceso-h">Proceso de importación en 3 etapas</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>1. Selección e informe en origen</h3>
+            <p>Revisamos unidades sin siniestros en Encar o Carfax y subastas con daños leves en Copart o IAAI. Recibes fotos e historial antes de comprar.</p>
+            <!-- FOTO CLIENTE 06 (16:10): reemplazar por foto de verificación e interior de vehículo -->
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f168159422-960.webp" srcset="assets/img/photo-f168159422-500.webp 500w, assets/img/photo-f168159422-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="688" alt="Interior y volante de vehículo inspeccionado en luz clara" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>2. Embarque marítimo de $2,200&nbsp;USD</h3>
+            <p>Coordinamos el pago en origen, el traslado al puerto de salida y el flete marítimo fijo en contenedor desde Corea del Sur o Estados Unidos.</p>
+            <!-- FOTO CLIENTE 07 (16:10): reemplazar por foto de consolidación en puerto de embarque -->
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f30084630-960.webp" srcset="assets/img/photo-f30084630-500.webp 500w, assets/img/photo-f30084630-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="640" alt="Grúas pórtico y contenedores en terminal portuaria" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>3. Despacho y entrega en Asunción</h3>
+            <p>Gestionamos aduana, tributos y gastos operativos en Paraguay (estimados entre 30% y 50% del valor en origen) hasta entregarte las llaves.</p>
+            <!-- FOTO CLIENTE 08 (16:10): reemplazar por foto de arribo o entrega llave en mano en Paraguay -->
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f170706793-960.webp" srcset="assets/img/photo-f170706793-500.webp 500w, assets/img/photo-f170706793-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="545" alt="Buque portacontenedores junto a grúa de descarga en terminal marítima" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
   <!-- SOBRE SOLAR IMPORT -->
   <section class="section" id="empresa" aria-labelledby="empresa-h">
     <div class="wrap grid grid--top">
@@ -1112,6 +1117,15 @@
             <p class="solar-entrega-caption">Porsche 718 Boxster S y Porsche 981 Boxster S — ambos entregados al mismo cliente en Asunción.</p>
           </div>
         </article>
+        <article class="solar-entrega-card">
+          <div class="solar-entrega-media">
+            <img src="assets/img/entregados/entrega-03.webp" width="841" height="1024" alt="Chevrolet Camaro SS 2018 gris oscuro entregado en Asunción, Paraguay" loading="lazy" decoding="async" style="object-position: 50% 56%;">
+          </div>
+          <div class="solar-entrega-body">
+            <span class="solar-entrega-tag">Entregado en Paraguay</span>
+            <p class="solar-entrega-caption">Chevrolet Camaro SS 2018 — entregado en Asunción.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1156,6 +1170,30 @@
             <p>Cada vehículo pasa por una revisión previa de historial, kilometraje real y reporte audiovisual detallado (fotos y videos de motor, interior, chasis y carrocería) para que apruebes la unidad antes de transferir.</p>
           </div>
         </details>
+        <details class="solar-faq-item">
+          <summary>¿Qué cambia entre vehículos sin siniestros y subasta leve?</summary>
+          <div class="solar-faq-answer">
+            <p>Las unidades certificadas provienen de concesionarios con historial limpio en Encar o Carfax. Los autos de subasta presentan daños leves de estética o chapa sin daño estructural, permitiendo mayor ahorro.</p>
+          </div>
+        </details>
+        <details class="solar-faq-item">
+          <summary>¿Por qué el cotizador muestra un rango del 30% al 50%?</summary>
+          <div class="solar-faq-answer">
+            <p>Los tributos aduaneros y gastos operativos en Paraguay varían según año, cilindrada y aforo fiscal. Sumar $2,200&nbsp;USD de flete más entre 30% y 50% ofrece una referencia realista.</p>
+          </div>
+        </details>
+        <details class="solar-faq-item">
+          <summary>¿Puedo enviar el enlace de un auto visto en subasta?</summary>
+          <div class="solar-faq-answer">
+            <p>Sí. Envíanos por WhatsApp el enlace o lote de Encar, Copart o IAAI y revisamos estado, historial y presupuesto estimado puesto en Asunción antes de ofertar.</p>
+          </div>
+        </details>
+        <details class="solar-faq-item">
+          <summary>¿Qué tipos de vehículos importan sobre pedido?</summary>
+          <div class="solar-faq-answer">
+            <p>Trabajamos en seis segmentos: autos económicos, camionetas económicas, sedanes medianos, pickups medianas 4x4, SUVs de gama alta y deportivos desde Corea del Sur y EE.&nbsp;UU.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1194,7 +1232,7 @@
         <div class="span-2 footer__col">
           <h3>Preguntas</h3>
           <ul>
-            <li><a href="#preguntas">Dudas frecuentes</a></li>
+            <li><a href="#faq">Dudas frecuentes</a></li>
             <li><a href="#cotizador">Cotizador</a></li>
           </ul>
         </div>
