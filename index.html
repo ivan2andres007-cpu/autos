@@ -582,6 +582,16 @@
     font: 400 var(--t-body)/1.5 var(--font-text);
     color: var(--ink);
   }
+  @media (min-width: 768px) {
+    #entregados .solar-entregados-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    #entregados .solar-entregados-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 </style>
 <style id="solar-founder-style">
   #empresa .solar-founder {
@@ -1200,6 +1210,24 @@
           <div class="solar-entrega-body">
             <span class="solar-entrega-tag">Entregado en Paraguay</span>
             <p class="solar-entrega-caption">Chevrolet Camaro SS 2018 — entregado en Asunción.</p>
+          </div>
+        </article>
+        <article class="solar-entrega-card">
+          <div class="solar-entrega-media">
+            <img src="assets/img/entregados/entrega-04.webp" width="473" height="843" alt="Porsche 981 Boxster GTS blanco entregado en Luque, Paraguay" loading="lazy" decoding="async" style="object-position: 50% 48%;">
+          </div>
+          <div class="solar-entrega-body">
+            <span class="solar-entrega-tag">Entregado en Paraguay</span>
+            <p class="solar-entrega-caption">Porsche 981 GTS blanco — entregado en Luque.</p>
+          </div>
+        </article>
+        <article class="solar-entrega-card">
+          <div class="solar-entrega-media">
+            <img src="assets/img/entregados/entrega-05.webp" width="473" height="845" alt="Subaru WRX S4 SporVita edición especial azul entregado en Central, única unidad en Paraguay" loading="lazy" decoding="async" style="object-position: 50% 48%;">
+          </div>
+          <div class="solar-entrega-body">
+            <span class="solar-entrega-tag">Entregado en Paraguay</span>
+            <p class="solar-entrega-caption">Subaru WRX S4 SporVita (edición especial, única unidad en Paraguay) — entregado en Central.</p>
           </div>
         </article>
       </div>
