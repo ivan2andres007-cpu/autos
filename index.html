@@ -651,6 +651,250 @@
     color: var(--ink);
   }
 </style>
+<style id="solar-polish-css">
+  /* 1. Navegación por anclas bajo cabecera fija */
+  main section[id],
+  main li[id],
+  footer[id] {
+    scroll-margin-top: 90px;
+  }
+
+  /* 2. Breakpoint del menú móvil ampliado a 1180px para evitar montajes en laptops */
+  @media (min-width: 1181px) and (max-width: 1320px) {
+    .nav__bar {
+      gap: var(--s-5);
+    }
+    .nav__links {
+      gap: 0;
+    }
+    .nav__link {
+      padding: 0 var(--s-2);
+    }
+    .nav__link::before,
+    .nav__link[aria-current="page"]::after {
+      left: var(--s-2);
+      right: var(--s-2);
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1180px) {
+    .nav--centre .nav__bar {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+    }
+    .nav__links,
+    .nav__actions {
+      display: none;
+    }
+    .nav__toggle {
+      display: inline-grid;
+      place-items: center;
+      margin-left: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-btn);
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      flex: none;
+    }
+    .nav:not(.is-open) .nav__actions {
+      display: flex;
+      margin-left: auto;
+    }
+    .nav:not(.is-open) .nav__actions > :not(.btn--primary) {
+      display: none;
+    }
+    .nav:not(.is-open) .nav__actions + .nav__toggle {
+      margin-left: 0;
+    }
+    .nav__item:hover > .nav__menu,
+    .nav__item:focus-within > .nav__menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition-delay: 0s;
+    }
+    .nav__item:hover > .nav__link .chev,
+    .nav__item:focus-within > .nav__link .chev {
+      transform: none;
+    }
+    .nav.is-open .nav__links {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: var(--nav);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px);
+      background: var(--bg);
+      overflow-y: auto;
+      gap: 0;
+      justify-content: flex-start;
+    }
+    .nav.is-open .nav__item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav.is-open .nav__link {
+      height: 56px;
+      padding: 0;
+      font-size: 20px;
+      background: none;
+    }
+    .nav.is-open .nav__link::before,
+    .nav.is-open .nav__link .chev {
+      display: none;
+    }
+    .nav.is-open .nav__expand {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 56px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav.is-open .nav__menu {
+      position: static;
+      grid-column: 1 / -1;
+      display: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      border: 0;
+      padding: 0 0 var(--s-4);
+    }
+    .nav.is-open .nav__item.is-expanded .nav__menu {
+      display: block;
+    }
+    .nav.is-open .nav__menu :is(.container, .wrap) {
+      width: 100%;
+    }
+    .nav.is-open .nav__menu .grid {
+      row-gap: var(--s-4);
+    }
+    .nav.is-open .nav__actions {
+      display: grid;
+      gap: var(--s-2);
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 51;
+      padding: var(--s-4) var(--gut) calc(var(--s-4) + env(safe-area-inset-bottom));
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+    }
+    .nav.is-open .nav__actions .btn {
+      width: 100%;
+      height: 48px;
+      font-size: var(--t-body);
+    }
+    body.nav-locked {
+      overflow: hidden;
+    }
+  }
+
+  /* 3. Encuadre uniforme en #entregados y retrato en #empresa */
+  #entregados .solar-entrega-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  #entregados .solar-entrega-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #empresa .solar-founder__media img {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* 4. Transiciones suaves editoriales (180ms–220ms) en botones, tarjetas y <details> */
+  @media (prefers-reduced-motion: no-preference) {
+    .btn,
+    .unit-cta,
+    .unit-gallery__btn,
+    .unit-thumb,
+    .nav__toggle,
+    #calc-wa {
+      transition:
+        background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .unit-card,
+    #entregados .solar-entrega-card,
+    #vehiculos .card {
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #entregados .solar-entrega-media img {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .unit-equip summary {
+      transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #faq .solar-faq-item > summary,
+    #faq .solar-faq-item > summary::after {
+      transition-duration: 200ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #faq .solar-faq-item::details-content {
+      transition-duration: 220ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .unit-card:hover,
+      #entregados .solar-entrega-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--line-strong);
+      }
+      #entregados .solar-entrega-card:hover .solar-entrega-media img {
+        transform: scale(1.025);
+      }
+      .unit-cta:active,
+      .unit-gallery__btn:active,
+      #calc-wa:active {
+        transform: translateY(1px) scale(0.985);
+      }
+    }
+  }
+
+  /* 5. Áreas táctiles mínimas de 44px en controles móviles */
+  .unit-equip summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  @media (max-width: 1023px), (pointer: coarse) {
+    .unit-gallery__btn {
+      min-width: 44px;
+      min-height: 44px;
+      width: 44px;
+      height: 44px;
+    }
+    .unit-thumb {
+      height: 44px;
+      flex-basis: 66px;
+    }
+    .unit-cta,
+    #calc-wa,
+    #faq .solar-faq-item > summary {
+      min-height: 44px;
+    }
+  }
+</style>
 <script type="application/ld+json" id="solar-schema">
 {
   "@context": "https://schema.org",
@@ -856,7 +1100,7 @@
       <div class="span-6 start-7">
         <!-- FOTO CLIENTE 02 (16:10): reemplazar por fotografía real de SUV o sedán importado de Corea/EE.UU. -->
         <div class="frame frame--photo slot-16x10">
-          <img class="frame__img" src="assets/img/photo-f153673439-960.webp" srcset="assets/img/photo-f153673439-500.webp 500w, assets/img/photo-f153673439-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="722" alt="SUV gris oscuro estacionada frente a muro de piedra clara" fetchpriority="high" decoding="sync" decoding="async" data-source="stand-in" data-subject="stand-in">
+          <img class="frame__img" src="assets/img/photo-f153673439-960.webp" srcset="assets/img/photo-f153673439-500.webp 500w, assets/img/photo-f153673439-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="720" alt="SUV gris oscuro estacionada frente a muro de piedra clara" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
         </div>
       </div>
     </div>
@@ -904,7 +1148,7 @@
         <!-- UNIDAD 1: FORD MUSTANG GT COUPE -->
         <article class="unit-card" data-gallery>
           <div class="unit-gallery__stage">
-            <img width="1200" height="800" src="assets/img/mustang-03.webp" alt="Ford Mustang GT Coupe 2019 negro vista frontal" loading="lazy">
+            <img width="1200" height="720" src="assets/img/mustang-03.webp" alt="Ford Mustang GT Coupe 2019 negro vista frontal" loading="lazy" decoding="async">
             <div class="unit-gallery__nav">
               <button type="button" class="unit-gallery__btn" data-prev aria-label="Foto anterior">&#8592;</button>
               <button type="button" class="unit-gallery__btn" data-next aria-label="Foto siguiente">&#8594;</button>
@@ -961,7 +1205,7 @@
         <!-- UNIDAD 2: CHEVROLET CAMARO SS -->
         <article class="unit-card" data-gallery>
           <div class="unit-gallery__stage">
-            <img width="1200" height="800" src="assets/img/camaro-01.webp" alt="Chevrolet Camaro SS 6.2 V8 2017 negro vista exterior" loading="lazy">
+            <img width="1200" height="675" src="assets/img/camaro-01.webp" alt="Chevrolet Camaro SS 6.2 V8 2017 negro vista exterior" loading="lazy" decoding="async">
             <div class="unit-gallery__nav">
               <button type="button" class="unit-gallery__btn" data-prev aria-label="Foto anterior">&#8592;</button>
               <button type="button" class="unit-gallery__btn" data-next aria-label="Foto siguiente">&#8594;</button>
@@ -1124,7 +1368,7 @@
             <h3>3. Despacho y entrega en Asunción</h3>
             <p>Gestionamos aduana, tributos y gastos operativos en Paraguay (estimados entre 30% y 50% del valor en origen) hasta entregarte las llaves.</p>
             <!-- FOTO CLIENTE 08 (16:10): reemplazar por foto de arribo o entrega llave en mano en Paraguay -->
-            <figure class="mo-pc__visual"><img src="assets/img/photo-f170706793-960.webp" srcset="assets/img/photo-f170706793-500.webp 500w, assets/img/photo-f170706793-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="545" alt="Buque portacontenedores junto a grúa de descarga en terminal marítima" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f170706793-960.webp" srcset="assets/img/photo-f170706793-500.webp 500w, assets/img/photo-f170706793-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="546" alt="Buque portacontenedores junto a grúa de descarga en terminal marítima" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           </li>
         </ol>
       </div>
