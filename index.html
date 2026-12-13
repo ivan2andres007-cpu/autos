@@ -1000,6 +1000,313 @@
   ]
 }
 </script>
+<style id="solar-mobile-polish">
+  @media (max-width: 768px) {
+    :root {
+      --nav: 64px;
+      --gut: 20px;
+      --pad: 20px;
+    }
+
+    /* 2. Más aire lateral (20px) y mayor ritmo vertical entre secciones */
+    .wrap,
+    .container {
+      width: 100%;
+      max-width: 100%;
+      padding-inline: 20px;
+      box-sizing: border-box;
+    }
+
+    .nav__menu :is(.wrap, .container) {
+      padding-inline: 0;
+    }
+
+    main > :is(section, .section):not(.hero, .section--hero) {
+      height: auto !important;
+      min-height: 0 !important;
+      padding-block: 5.25rem !important;
+    }
+
+    main > .section .section-head {
+      margin-bottom: 2.25rem;
+    }
+
+    main > .section .grid {
+      row-gap: 2rem;
+    }
+
+    footer.closing {
+      height: auto;
+      min-height: 0;
+      padding-top: 4.75rem;
+      padding-bottom: calc(3.25rem + var(--bar, 0px));
+    }
+
+    /* 1. Encabezado visible con aire y Hero 16:10 completo con sus 3 indicadores */
+    .nav {
+      display: block;
+      visibility: visible;
+      opacity: 1;
+      height: var(--nav);
+    }
+
+    .nav__bar {
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav:not(.is-open) .nav__actions {
+      display: none;
+    }
+
+    .nav:not(.is-open) .nav__toggle {
+      display: inline-grid;
+      margin-left: auto;
+    }
+
+    main > :is(.hero, .section--hero) {
+      height: auto;
+      min-height: 0;
+      padding-top: calc(var(--nav) + 2rem);
+      padding-bottom: 2.5rem;
+    }
+
+    :is(.hero, .section--hero) > .wrap,
+    :is(.hero, .section--hero) > .wrap > .hero-text {
+      height: auto;
+    }
+
+    .hero--split .hero__text > .hero__kicker + h1 {
+      margin-top: 0.875rem;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 10px;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-facts > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .hero-facts dt {
+      font-size: 0.74rem;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+
+    .hero-facts dd {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero--split .hero__media {
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      min-height: 0;
+      max-height: 260px;
+      margin-top: 1.4rem;
+    }
+
+    .hero--split .hero__media > img {
+      position: static;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      max-height: 260px;
+      object-fit: cover;
+      object-position: var(--ly-pos-phone, var(--ly-pos, 50% 54%));
+    }
+
+    /* 3. Modalidades sin títulos comprimidos: etiqueta apilada como badge sutil */
+    #modalidades .rows > li,
+    #empresa .rows > li {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      padding-block: 1.35rem;
+    }
+
+    #modalidades .rows > li:first-child,
+    #empresa .rows > li:first-child {
+      padding-top: 0;
+    }
+
+    #modalidades .rows__value,
+    #empresa .rows__value {
+      order: -1;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: none;
+      padding: 0.22rem 0.62rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--p-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.025em;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    #modalidades .rows__name,
+    #empresa .rows__name {
+      width: 100%;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    #modalidades .rows > li > p,
+    #empresa .rows > li > p {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* 4. Segmentos más ágiles en móvil (fotos 16:9 y mayor separación entre bloques) */
+    #vehiculos .grid {
+      row-gap: 2.75rem;
+    }
+
+    #vehiculos .card.card--open {
+      gap: 0.4rem;
+    }
+
+    #vehiculos .card.card--open > p {
+      margin-top: 0;
+    }
+
+    #vehiculos .panel {
+      --p-h: 0px;
+      min-height: 0;
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      margin-top: 1rem;
+    }
+
+    #vehiculos .panel > a.m-zoom,
+    #vehiculos .panel > a.m-zoom > img {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* 5. Tarjetas del Catálogo con respiro, tira de miniaturas y flechas táctiles */
+    #catalogo .units-grid {
+      gap: 2.5rem;
+      margin-top: 2.25rem;
+    }
+
+    #catalogo .unit-gallery__nav {
+      left: 0.65rem;
+      right: 0.65rem;
+      bottom: 0.65rem;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none !important;
+    }
+
+    #catalogo .unit-gallery__btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      background: rgba(247, 243, 236, 0.9);
+      border: 1px solid rgba(42, 38, 34, 0.18);
+      box-shadow: 0 2px 8px rgba(42, 38, 34, 0.14);
+      color: #1f1b18;
+      font-size: 1rem;
+      line-height: 1;
+      pointer-events: auto !important;
+    }
+
+    #catalogo .unit-gallery__btn:active {
+      background: #1f1b18;
+      color: #faf8f5;
+    }
+
+    #catalogo .unit-thumbs {
+      padding: 0.875rem 1.55rem;
+      padding-inline-end: 1.75rem;
+      scroll-padding-inline: 1.55rem 1.75rem;
+      gap: 0.55rem;
+    }
+
+    #catalogo .unit-thumbs::after {
+      content: "";
+      flex: 0 0 0.75rem;
+      display: block;
+    }
+
+    #catalogo .unit-body {
+      padding: 1.85rem clamp(1.55rem, 6.5vw, 2rem);
+      gap: 1.4rem;
+    }
+
+    #catalogo .unit-price-box {
+      padding-top: 1.05rem;
+    }
+
+    #catalogo .unit-specs {
+      column-gap: 16px;
+      row-gap: 14px;
+      font-size: 0.88rem;
+      padding: 1.15rem 0;
+    }
+
+    #catalogo .unit-spec dt {
+      font-size: 0.72rem;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+    }
+
+    #catalogo .unit-spec dd {
+      font-size: 0.88rem;
+      line-height: 1.35;
+      margin-top: 0.22rem;
+    }
+
+    #catalogo .unit-cta {
+      padding: 0.95rem 1.25rem;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    #proceso .mo-pc__steps {
+      gap: 2.25rem;
+    }
+
+    #entregados .solar-entregados-grid {
+      gap: 1.75rem;
+    }
+  }
+</style>
 </head>
 <body>
 <!-- type: service | site-kind: other
