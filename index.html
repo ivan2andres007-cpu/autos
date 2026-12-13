@@ -583,6 +583,64 @@
     color: var(--ink);
   }
 </style>
+<style id="solar-founder-style">
+  #empresa .solar-founder {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+    margin-block-start: clamp(3rem, 5vw, 4.5rem);
+    padding-block-start: clamp(2.5rem, 4.5vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    #empresa .solar-founder {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+  #empresa .solar-founder__media {
+    margin: 0;
+    inline-size: 100%;
+    max-inline-size: 380px;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: clip;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  #empresa .solar-founder__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  #empresa .solar-founder__content {
+    display: grid;
+    gap: var(--s-4);
+    max-inline-size: 58ch;
+  }
+  #empresa .solar-founder__label {
+    margin: 0;
+    font: 500 var(--t-label)/1.4 var(--font-text);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  #empresa .solar-founder__quote {
+    margin: 0;
+    font: 400 clamp(1.0625rem, 0.45vw + 0.98rem, 1.25rem)/1.6 var(--font-text);
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  #empresa .solar-founder__sig {
+    margin: var(--s-1) 0 0 0;
+    font: 500 var(--t-body)/1.4 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+</style>
 <script type="application/ld+json" id="solar-schema">
 {
   "@context": "https://schema.org",
@@ -592,6 +650,11 @@
   "description": "Importadora de vehículos en Paraguay sobre pedido desde Corea del Sur y Estados Unidos: autos, SUVs, camionetas y deportivos certificados o de subasta con envío marítimo fijo.",
   "url": "https://solar-import-py.web.app/",
   "telephone": "+595985440004",
+  "founder": {
+    "@type": "Person",
+    "name": "Salvador",
+    "jobTitle": "Fundador"
+  },
   "areaServed": {
     "@type": "Country",
     "name": "Paraguay"
@@ -1061,32 +1124,45 @@
 
   <!-- SOBRE SOLAR IMPORT -->
   <section class="section" id="empresa" aria-labelledby="empresa-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <p class="t-label muted">Sobre Solar Import</p>
-          <h2 id="empresa-h">Importación directa sobre pedido. <span class="muted">Respaldo real hasta Asunción y todo Paraguay.</span></h2>
-          <p>Importamos vehículos directamente desde Corea del Sur y Estados Unidos hacia Asunción y todo Paraguay, con transparencia total de costos antes de ofertar, verificación mecánica y audiovisual previa al embarque, envío marítimo fijo desde $2,200&nbsp;USD y acompañamiento integral en el despacho aduanero hasta la entrega.</p>
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <p class="t-label muted">Sobre Solar Import</p>
+            <h2 id="empresa-h">Importación directa sobre pedido. <span class="muted">Respaldo real hasta Asunción y todo Paraguay.</span></h2>
+            <p>Importamos vehículos directamente desde Corea del Sur y Estados Unidos hacia Asunción y todo Paraguay, con transparencia total de costos antes de ofertar, verificación mecánica y audiovisual previa al embarque, envío marítimo fijo desde $2,200&nbsp;USD y acompañamiento integral en el despacho aduanero hasta la entrega.</p>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <ul class="rows">
+            <li>
+              <span class="rows__name">Compra Directa en Origen</span>
+              <p>Búsqueda y adquisición sobre pedido en Corea del Sur y Estados Unidos con desglose completo de costos antes de ofertar.</p>
+              <span class="rows__value">Corea y EE.&nbsp;UU.</span>
+            </li>
+            <li>
+              <span class="rows__name">Inspección Documentada</span>
+              <p>Verificación mecánica, de historial y reporte audiovisual detallado previo al embarque para tu aprobación.</p>
+              <span class="rows__value">Pre-embarque</span>
+            </li>
+            <li>
+              <span class="rows__name">Entrega Llave en Mano en Paraguay</span>
+              <p>Envío marítimo fijo desde $2,200&nbsp;USD y acompañamiento integral en el despacho aduanero hasta la entrega final.</p>
+              <span class="rows__value">Todo Paraguay</span>
+            </li>
+          </ul>
         </div>
       </div>
-      <div class="span-6 start-7">
-        <ul class="rows">
-          <li>
-            <span class="rows__name">Compra Directa en Origen</span>
-            <p>Búsqueda y adquisición sobre pedido en Corea del Sur y Estados Unidos con desglose completo de costos antes de ofertar.</p>
-            <span class="rows__value">Corea y EE.&nbsp;UU.</span>
-          </li>
-          <li>
-            <span class="rows__name">Inspección Documentada</span>
-            <p>Verificación mecánica, de historial y reporte audiovisual detallado previo al embarque para tu aprobación.</p>
-            <span class="rows__value">Pre-embarque</span>
-          </li>
-          <li>
-            <span class="rows__name">Entrega Llave en Mano en Paraguay</span>
-            <p>Envío marítimo fijo desde $2,200&nbsp;USD y acompañamiento integral en el despacho aduanero hasta la entrega final.</p>
-            <span class="rows__value">Todo Paraguay</span>
-          </li>
-        </ul>
+
+      <div class="solar-founder">
+        <figure class="solar-founder__media">
+          <img src="assets/img/fundador.webp" width="720" height="960" alt="Salvador, fundador de Solar Import Paraguay" loading="lazy" decoding="async">
+        </figure>
+        <div class="solar-founder__content">
+          <p class="solar-founder__label">FUNDADOR</p>
+          <blockquote class="solar-founder__quote">«Siempre quise trabajar con autos; era todo lo que quería para mi vida. Hoy acompaño a cada cliente en Paraguay a importar el vehículo que busca desde Corea del Sur o Estados Unidos con procesos claros, inspección documentada y costos reales desde el primer día.»</blockquote>
+          <p class="solar-founder__sig"><strong>Salvador · Fundador de Solar Import</strong></p>
+        </div>
       </div>
     </div>
   </section>
